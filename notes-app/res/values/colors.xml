@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Светлые поверхности -->
+    <color name="light_background">#FFF8F5</color>
+    <color name="light_surface_card">#FFFFFF</color>
+    <color name="light_on_surface">#201A17</color>
+    <color name="light_surface_variant">#F2DFD3</color>
+    <color name="light_on_surface_variant">#52443C</color>
+    <color name="light_outline">#85736A</color>
+    <color name="light_outline_variant">#D8C2B7</color>
+    <color name="light_divider">#1FD8C2B7</color>
+    <color name="light_error">#BA1A1A</color>
+    <color name="light_on_error">#FFFFFF</color>
+
+    <!-- Тёмные поверхности -->
+    <color name="dark_background">#1A120D</color>
+    <color name="dark_surface_card">#2A211C</color>
+    <color name="dark_on_surface">#F0E0D6</color>
+    <color name="dark_surface_variant">#4F3A2E</color>
+    <color name="dark_on_surface_variant">#D8C2B7</color>
+    <color name="dark_outline">#A08D80</color>
+    <color name="dark_outline_variant">#52443C</color>
+    <color name="dark_divider">#33A08D80</color>
+    <color name="dark_error">#FFB4AB</color>
+    <color name="dark_on_error">#690005</color>
+
+    <!-- Оранжевый (по умолчанию) -->
+    <color name="orange_light_primary">#9A4500</color>
+    <color name="orange_light_on_primary">#FFFFFF</color>
+    <color name="orange_light_container">#FFDCC2</color>
+    <color name="orange_light_on_container">#321200</color>
+    <color name="orange_light_ripple">#1F9A4500</color>
+    <color name="orange_dark_primary">#FFB77C</color>
+    <color name="orange_dark_on_primary">#552100</color>
+    <color name="orange_dark_container">#7A2E00</color>
+    <color name="orange_dark_on_container">#FFDCC2</color>
+    <color name="orange_dark_ripple">#33FFB77C</color>
+
+    <!-- Синий -->
+    <color name="blue_light_primary">#0061A4</color>
+    <color name="blue_light_on_primary">#FFFFFF</color>
+    <color name="blue_light_container">#D1E4FF</color>
+    <color name="blue_light_on_container">#001D36</color>
+    <color name="blue_light_ripple">#1F0061A4</color>
+    <color name="blue_dark_primary">#9ECAFF</color>
+    <color name="blue_dark_on_primary">#003258</color>
+    <color name="blue_dark_container">#00497D</color>
+    <color name="blue_dark_on_container">#D1E4FF</color>
+    <color name="blue_dark_ripple">#339ECAFF</color>
+
+    <!-- Зелёный -->
+    <color name="green_light_primary">#006D3B</color>
+    <color name="green_light_on_primary">#FFFFFF</color>
+    <color name="green_light_container">#A6F4C5</color>
+    <color name="green_light_on_container">#002110</color>
+    <color name="green_light_ripple">#1F006D3B</color>
+    <color name="green_dark_primary">#8BD5A9</color>
+    <color name="green_dark_on_primary">#00391F</color>
+    <color name="green_dark_container">#00522C</color>
+    <color name="green_dark_on_container">#A6F4C5</color>
+    <color name="green_dark_ripple">#338BD5A9</color>
+
+    <!-- Фиолетовый -->
+    <color name="purple_light_primary">#6750A4</color>
+    <color name="purple_light_on_primary">#FFFFFF</color>
+    <color name="purple_light_container">#EADDFF</color>
+    <color name="purple_light_on_container">#21005D</color>
+    <color name="purple_light_ripple">#1F6750A4</color>
+    <color name="purple_dark_primary">#D0BCFF</color>
+    <color name="purple_dark_on_primary">#371E73</color>
+    <color name="purple_dark_container">#4F378B</color>
+    <color name="purple_dark_on_container">#EADDFF</color>
+    <color name="purple_dark_ripple">#33D0BCFF</color>
+
+    <!-- Красный -->
+    <color name="pink_light_primary">#B3261E</color>
+    <color name="pink_light_on_primary">#FFFFFF</color>
+    <color name="pink_light_container">#FFDAD6</color>
+    <color name="pink_light_on_container">#410E0B</color>
+    <color name="pink_light_ripple">#1FB3261E</color>
+    <color name="pink_dark_primary">#FFB4AB</color>
+    <color name="pink_dark_on_primary">#690005</color>
+    <color name="pink_dark_container">#93000A</color>
+    <color name="pink_dark_on_container">#FFDAD6</color>
+    <color name="pink_dark_ripple">#33FFB4AB</color>
+
+    <!-- Бирюзовый -->
+    <color name="teal_light_primary">#006A6A</color>
+    <color name="teal_light_on_primary">#FFFFFF</color>
+    <color name="teal_light_container">#9CF1F0</color>
+    <color name="teal_light_on_container">#002020</color>
+    <color name="teal_light_ripple">#1F006A6A</color>
+    <color name="teal_dark_primary">#80D5D4</color>
+    <color name="teal_dark_on_primary">#003737</color>
+    <color name="teal_dark_container">#004F4F</color>
+    <color name="teal_dark_on_container">#9CF1F0</color>
+    <color name="teal_dark_ripple">#3380D5D4</color>
+</resources>

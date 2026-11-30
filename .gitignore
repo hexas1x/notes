@@ -1,0 +1,14 @@
+# Local Android SDK, not app source
+/android-sdk/
+
+# Build outputs
+/notes-app/build/
+/notes-app/Notes.apk
+/notes-app/Notes.apk.idsig
+
+# Signing key, not committed
+/notes-app/debug.keystore
+
+# OS noise
+.DS_Store
+Thumbs.db

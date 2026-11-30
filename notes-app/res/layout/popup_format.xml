@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_popup"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:text="@string/format"
+        android:textColor="?attr/notesOnSurface"
+        android:textSize="13sp" />
+
+    <HorizontalScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/fmt_bold"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_filter_chip"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/format_bold"
+                android:textAllCaps="false"
+                android:textColor="?attr/notesOnSurfaceVariant"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/fmt_italic"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_filter_chip"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/format_italic"
+                android:textAllCaps="false"
+                android:textColor="?attr/notesOnSurfaceVariant"
+                android:textSize="13sp"
+                android:textStyle="italic" />
+
+            <Button
+                android:id="@+id/fmt_underline"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_filter_chip"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/format_underline"
+                android:textAllCaps="false"
+                android:textColor="?attr/notesOnSurfaceVariant"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/fmt_strike"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_filter_chip"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/format_strike"
+                android:textAllCaps="false"
+                android:textColor="?attr/notesOnSurfaceVariant"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="sans-serif-medium"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:text="@string/format_size"
+        android:textColor="?attr/notesOnSurface"
+        android:textSize="13sp" />
+
+    <HorizontalScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/size_small"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_filter_chip"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/size_small"
+                android:textAllCaps="false"
+                android:textColor="?attr/notesOnSurfaceVariant"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/size_normal"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_filter_chip"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/size_normal"
+                android:textAllCaps="false"
+                android:textColor="?attr/notesOnSurfaceVariant"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/size_large"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_filter_chip"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/size_large"
+                android:textAllCaps="false"
+                android:textColor="?attr/notesOnSurfaceVariant"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/size_xlarge"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_filter_chip"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/size_xlarge"
+                android:textAllCaps="false"
+                android:textColor="?attr/notesOnSurfaceVariant"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fontFamily="sans-serif-medium"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:text="@string/format_font"
+        android:textColor="?attr/notesOnSurface"
+        android:textSize="13sp" />
+
+    <HorizontalScrollView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/font_sans"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_filter_chip"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/font_sans"
+                android:textAllCaps="false"
+                android:textColor="?attr/notesOnSurfaceVariant"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/font_serif"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_filter_chip"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/font_serif"
+                android:textAllCaps="false"
+                android:textColor="?attr/notesOnSurfaceVariant"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/font_mono"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_filter_chip"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/font_mono"
+                android:textAllCaps="false"
+                android:textColor="?attr/notesOnSurfaceVariant"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/font_condensed"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_filter_chip"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/font_condensed"
+                android:textAllCaps="false"
+                android:textColor="?attr/notesOnSurfaceVariant"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <Button
+        android:id="@+id/fmt_clear"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_text_button"
+        android:minHeight="0dp"
+        android:text="@string/format_clear"
+        android:textAllCaps="false"
+        android:textColor="?attr/notesError"
+        android:textSize="13sp" />
+</LinearLayout>

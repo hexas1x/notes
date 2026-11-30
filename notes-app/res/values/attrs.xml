@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="notesPrimary" format="color" />
+    <attr name="notesOnPrimary" format="color" />
+    <attr name="notesPrimaryContainer" format="color" />
+    <attr name="notesOnPrimaryContainer" format="color" />
+    <attr name="notesBackground" format="color" />
+    <attr name="notesSurfaceCard" format="color" />
+    <attr name="notesOnSurface" format="color" />
+    <attr name="notesSurfaceVariant" format="color" />
+    <attr name="notesOnSurfaceVariant" format="color" />
+    <attr name="notesOutline" format="color" />
+    <attr name="notesOutlineVariant" format="color" />
+    <attr name="notesDivider" format="color" />
+    <attr name="notesRipple" format="color" />
+    <attr name="notesError" format="color" />
+    <attr name="notesOnError" format="color" />
+</resources>

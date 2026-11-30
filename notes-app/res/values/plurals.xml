@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="notes_count">
+        <item quantity="one">%d заметка</item>
+        <item quantity="few">%d заметки</item>
+        <item quantity="many">%d заметок</item>
+        <item quantity="other">%d заметки</item>
+    </plurals>
+    <plurals name="notes_count_folder">
+        <item quantity="one">%1$d заметка · %2$s</item>
+        <item quantity="few">%1$d заметки · %2$s</item>
+        <item quantity="many">%1$d заметок · %2$s</item>
+        <item quantity="other">%1$d заметки · %2$s</item>
+    </plurals>
+</resources>

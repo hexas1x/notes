@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Notes.Light.Base" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">@color/orange_light_primary</item>
+        <item name="android:colorControlActivated">@color/orange_light_primary</item>
+        <item name="android:colorControlHighlight">@color/orange_light_ripple</item>
+        <item name="android:colorControlNormal">@color/light_on_surface_variant</item>
+        <item name="android:colorBackground">@color/light_background</item>
+        <item name="android:windowBackground">@color/light_background</item>
+        <item name="android:textColorPrimary">@color/light_on_surface</item>
+        <item name="android:textColorSecondary">@color/light_on_surface_variant</item>
+        <item name="android:textColorHint">@color/light_on_surface_variant</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/light_on_surface</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowAnimationStyle">@style/Theme.Notes.WindowAnimation</item>
+        <item name="android:forceDarkAllowed">false</item>
+
+        <item name="notesPrimary">@color/orange_light_primary</item>
+        <item name="notesOnPrimary">@color/orange_light_on_primary</item>
+        <item name="notesPrimaryContainer">@color/orange_light_container</item>
+        <item name="notesOnPrimaryContainer">@color/orange_light_on_container</item>
+        <item name="notesBackground">@color/light_background</item>
+        <item name="notesSurfaceCard">@color/light_surface_card</item>
+        <item name="notesOnSurface">@color/light_on_surface</item>
+        <item name="notesSurfaceVariant">@color/light_surface_variant</item>
+        <item name="notesOnSurfaceVariant">@color/light_on_surface_variant</item>
+        <item name="notesOutline">@color/light_outline</item>
+        <item name="notesOutlineVariant">@color/light_outline_variant</item>
+        <item name="notesDivider">@color/light_divider</item>
+        <item name="notesRipple">@color/orange_light_ripple</item>
+        <item name="notesError">@color/light_error</item>
+        <item name="notesOnError">@color/light_on_error</item>
+    </style>
+
+    <style name="Theme.Notes.Light" parent="Theme.Notes.Light.Base" />
+
+    <style name="Theme.Notes.Light.Blue" parent="Theme.Notes.Light">
+        <item name="android:colorAccent">@color/blue_light_primary</item>
+        <item name="android:colorControlActivated">@color/blue_light_primary</item>
+        <item name="android:colorControlHighlight">@color/blue_light_ripple</item>
+        <item name="notesPrimary">@color/blue_light_primary</item>
+        <item name="notesOnPrimary">@color/blue_light_on_primary</item>
+        <item name="notesPrimaryContainer">@color/blue_light_container</item>
+        <item name="notesOnPrimaryContainer">@color/blue_light_on_container</item>
+        <item name="notesRipple">@color/blue_light_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.Light.Green" parent="Theme.Notes.Light">
+        <item name="android:colorAccent">@color/green_light_primary</item>
+        <item name="android:colorControlActivated">@color/green_light_primary</item>
+        <item name="android:colorControlHighlight">@color/green_light_ripple</item>
+        <item name="notesPrimary">@color/green_light_primary</item>
+        <item name="notesOnPrimary">@color/green_light_on_primary</item>
+        <item name="notesPrimaryContainer">@color/green_light_container</item>
+        <item name="notesOnPrimaryContainer">@color/green_light_on_container</item>
+        <item name="notesRipple">@color/green_light_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.Light.Purple" parent="Theme.Notes.Light">
+        <item name="android:colorAccent">@color/purple_light_primary</item>
+        <item name="android:colorControlActivated">@color/purple_light_primary</item>
+        <item name="android:colorControlHighlight">@color/purple_light_ripple</item>
+        <item name="notesPrimary">@color/purple_light_primary</item>
+        <item name="notesOnPrimary">@color/purple_light_on_primary</item>
+        <item name="notesPrimaryContainer">@color/purple_light_container</item>
+        <item name="notesOnPrimaryContainer">@color/purple_light_on_container</item>
+        <item name="notesRipple">@color/purple_light_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.Light.Pink" parent="Theme.Notes.Light">
+        <item name="android:colorAccent">@color/pink_light_primary</item>
+        <item name="android:colorControlActivated">@color/pink_light_primary</item>
+        <item name="android:colorControlHighlight">@color/pink_light_ripple</item>
+        <item name="notesPrimary">@color/pink_light_primary</item>
+        <item name="notesOnPrimary">@color/pink_light_on_primary</item>
+        <item name="notesPrimaryContainer">@color/pink_light_container</item>
+        <item name="notesOnPrimaryContainer">@color/pink_light_on_container</item>
+        <item name="notesRipple">@color/pink_light_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.Light.Teal" parent="Theme.Notes.Light">
+        <item name="android:colorAccent">@color/teal_light_primary</item>
+        <item name="android:colorControlActivated">@color/teal_light_primary</item>
+        <item name="android:colorControlHighlight">@color/teal_light_ripple</item>
+        <item name="notesPrimary">@color/teal_light_primary</item>
+        <item name="notesOnPrimary">@color/teal_light_on_primary</item>
+        <item name="notesPrimaryContainer">@color/teal_light_container</item>
+        <item name="notesOnPrimaryContainer">@color/teal_light_on_container</item>
+        <item name="notesRipple">@color/teal_light_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.Dark.Base" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorAccent">@color/orange_dark_primary</item>
+        <item name="android:colorControlActivated">@color/orange_dark_primary</item>
+        <item name="android:colorControlHighlight">@color/orange_dark_ripple</item>
+        <item name="android:colorControlNormal">@color/dark_on_surface_variant</item>
+        <item name="android:colorBackground">@color/dark_background</item>
+        <item name="android:windowBackground">@color/dark_background</item>
+        <item name="android:textColorPrimary">@color/dark_on_surface</item>
+        <item name="android:textColorSecondary">@color/dark_on_surface_variant</item>
+        <item name="android:textColorHint">@color/dark_on_surface_variant</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/dark_background</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowAnimationStyle">@style/Theme.Notes.WindowAnimation</item>
+        <item name="android:forceDarkAllowed">false</item>
+
+        <item name="notesPrimary">@color/orange_dark_primary</item>
+        <item name="notesOnPrimary">@color/orange_dark_on_primary</item>
+        <item name="notesPrimaryContainer">@color/orange_dark_container</item>
+        <item name="notesOnPrimaryContainer">@color/orange_dark_on_container</item>
+        <item name="notesBackground">@color/dark_background</item>
+        <item name="notesSurfaceCard">@color/dark_surface_card</item>
+        <item name="notesOnSurface">@color/dark_on_surface</item>
+        <item name="notesSurfaceVariant">@color/dark_surface_variant</item>
+        <item name="notesOnSurfaceVariant">@color/dark_on_surface_variant</item>
+        <item name="notesOutline">@color/dark_outline</item>
+        <item name="notesOutlineVariant">@color/dark_outline_variant</item>
+        <item name="notesDivider">@color/dark_divider</item>
+        <item name="notesRipple">@color/orange_dark_ripple</item>
+        <item name="notesError">@color/dark_error</item>
+        <item name="notesOnError">@color/dark_on_error</item>
+    </style>
+
+    <style name="Theme.Notes.Dark" parent="Theme.Notes.Dark.Base" />
+
+    <style name="Theme.Notes.Dark.Blue" parent="Theme.Notes.Dark">
+        <item name="android:colorAccent">@color/blue_dark_primary</item>
+        <item name="android:colorControlActivated">@color/blue_dark_primary</item>
+        <item name="android:colorControlHighlight">@color/blue_dark_ripple</item>
+        <item name="notesPrimary">@color/blue_dark_primary</item>
+        <item name="notesOnPrimary">@color/blue_dark_on_primary</item>
+        <item name="notesPrimaryContainer">@color/blue_dark_container</item>
+        <item name="notesOnPrimaryContainer">@color/blue_dark_on_container</item>
+        <item name="notesRipple">@color/blue_dark_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.Dark.Green" parent="Theme.Notes.Dark">
+        <item name="android:colorAccent">@color/green_dark_primary</item>
+        <item name="android:colorControlActivated">@color/green_dark_primary</item>
+        <item name="android:colorControlHighlight">@color/green_dark_ripple</item>
+        <item name="notesPrimary">@color/green_dark_primary</item>
+        <item name="notesOnPrimary">@color/green_dark_on_primary</item>
+        <item name="notesPrimaryContainer">@color/green_dark_container</item>
+        <item name="notesOnPrimaryContainer">@color/green_dark_on_container</item>
+        <item name="notesRipple">@color/green_dark_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.Dark.Purple" parent="Theme.Notes.Dark">
+        <item name="android:colorAccent">@color/purple_dark_primary</item>
+        <item name="android:colorControlActivated">@color/purple_dark_primary</item>
+        <item name="android:colorControlHighlight">@color/purple_dark_ripple</item>
+        <item name="notesPrimary">@color/purple_dark_primary</item>
+        <item name="notesOnPrimary">@color/purple_dark_on_primary</item>
+        <item name="notesPrimaryContainer">@color/purple_dark_container</item>
+        <item name="notesOnPrimaryContainer">@color/purple_dark_on_container</item>
+        <item name="notesRipple">@color/purple_dark_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.Dark.Pink" parent="Theme.Notes.Dark">
+        <item name="android:colorAccent">@color/pink_dark_primary</item>
+        <item name="android:colorControlActivated">@color/pink_dark_primary</item>
+        <item name="android:colorControlHighlight">@color/pink_dark_ripple</item>
+        <item name="notesPrimary">@color/pink_dark_primary</item>
+        <item name="notesOnPrimary">@color/pink_dark_on_primary</item>
+        <item name="notesPrimaryContainer">@color/pink_dark_container</item>
+        <item name="notesOnPrimaryContainer">@color/pink_dark_on_container</item>
+        <item name="notesRipple">@color/pink_dark_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.Dark.Teal" parent="Theme.Notes.Dark">
+        <item name="android:colorAccent">@color/teal_dark_primary</item>
+        <item name="android:colorControlActivated">@color/teal_dark_primary</item>
+        <item name="android:colorControlHighlight">@color/teal_dark_ripple</item>
+        <item name="notesPrimary">@color/teal_dark_primary</item>
+        <item name="notesOnPrimary">@color/teal_dark_on_primary</item>
+        <item name="notesPrimaryContainer">@color/teal_dark_container</item>
+        <item name="notesOnPrimaryContainer">@color/teal_dark_on_container</item>
+        <item name="notesRipple">@color/teal_dark_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.WindowAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/slide_in_right</item>
+        <item name="android:activityOpenExitAnimation">@anim/slide_out_left</item>
+        <item name="android:activityCloseEnterAnimation">@anim/slide_in_left</item>
+        <item name="android:activityCloseExitAnimation">@anim/slide_out_right</item>
+    </style>
+</resources>
