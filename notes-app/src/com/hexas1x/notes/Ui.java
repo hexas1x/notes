@@ -66,6 +66,9 @@ public final class Ui {
             return insets;
         });
         BackgroundManager.apply(root);
+        // Сразу перекрашиваем статические элементы, чтобы не было вспышки
+        // базовой (оранжевой) темы до первого кадра.
+        ThemeManager.applyAccent(root);
         root.post(() -> ThemeManager.applyAccent(root));
         root.requestApplyInsets();
     }

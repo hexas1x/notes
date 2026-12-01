@@ -427,6 +427,7 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
             showCreateFolderDialog();
         });
         folderChips.addView(chip);
+        ThemeManager.applyAccent(chip);
     }
 
     private void selectFolder(long id) {
@@ -443,7 +444,7 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
     }
 
     private void showFolderActions(Folder folder) {
-        new AlertDialog.Builder(this)
+        AlertDialog sheet = new AlertDialog.Builder(this)
                 .setTitle(folder.name)
                 .setItems(new CharSequence[]{
                         getString(R.string.rename_folder),
@@ -459,13 +460,14 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
                     }
                 })
                 .show();
+        ThemeManager.applyAccent(sheet);
     }
 
     private void confirmDeleteFolder(Folder folder) {
-        new AlertDialog.Builder(this)
+        AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle(R.string.delete_folder_title)
                 .setMessage(getString(R.string.delete_folder_message, folder.name))
-                .setPositiveButton(R.string.delete, (dialog, which) -> {
+                .setPositiveButton(R.string.delete, (d, which) -> {
                     db.deleteFolder(folder.id);
                     if (selectedFolder == folder.id) {
                         selectedFolder = FOLDER_ALL;
@@ -474,6 +476,7 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+        ThemeManager.applyAccent(dialog);
     }
 
     private void updateCount(int count) {
@@ -558,6 +561,8 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
     private void updateBottomNav() {
         if (bottomNav == null) return;
         bottomNav.setVisibility(View.VISIBLE);
+        ((ImageView) btnAdd).setColorFilter(
+                ThemeManager.color(this, R.attr.notesOnPrimary));
         updateTrashBadge(trashCount);
         navTrash.setContentDescription(getString(
                 R.string.trash_nav_content_description, trashCount));
@@ -611,6 +616,11 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
         navTrashIcon.setColorFilter(notes ? inactive : active);
         navNotesLabel.setTextColor(notes ? active : inactive);
         navTrashLabel.setTextColor(notes ? inactive : active);
+
+        // setBackgroundResource только что заново развернул drawable из XML,
+        // где цвет ещё старый (оранжевый). Перекрашиваем индикатор снова.
+        ThemeManager.applyAccent(navNotesIconBox);
+        ThemeManager.applyAccent(navTrashIconBox);
     }
 
     @Override
@@ -627,7 +637,7 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
         String title = note.title == null ? "" : note.title.trim();
         if (title.isEmpty()) title = getString(R.string.untitled);
 
-        new AlertDialog.Builder(this)
+        AlertDialog sheet = new AlertDialog.Builder(this)
                 .setTitle(title)
                 .setItems(new CharSequence[]{
                         getString(note.pinned ? R.string.unpin_note : R.string.pin_note),
@@ -647,6 +657,7 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+        ThemeManager.applyAccent(sheet);
     }
 
     private void togglePin(Note note) {
@@ -670,11 +681,11 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
             }
         }
 
-        new AlertDialog.Builder(this)
+        AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle(R.string.move_note_title)
-                .setSingleChoiceItems(names, checked, (dialog, which) -> {
+                .setSingleChoiceItems(names, checked, (d, which) -> {
                     long id = which == 0 ? 0 : folders.get(which - 1).id;
-                    dialog.dismiss();
+                    d.dismiss();
                     if (id != note.folderId) {
                         db.setFolder(note.id, id);
                         Toast.makeText(this, R.string.note_moved,
@@ -684,6 +695,7 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+        ThemeManager.applyAccent(dialog);
     }
 
     private void duplicateNote(Note note) {
@@ -711,10 +723,10 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
     }
 
     private void confirmMoveToTrash(Note note) {
-        new AlertDialog.Builder(this)
+        AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle(R.string.trash_note_title)
                 .setMessage(R.string.trash_note_message)
-                .setPositiveButton(R.string.move_to_trash, (dialog, which) -> {
+                .setPositiveButton(R.string.move_to_trash, (d, which) -> {
                     db.moveToTrash(note.id);
                     Toast.makeText(this, R.string.note_moved_to_trash,
                             Toast.LENGTH_SHORT).show();
@@ -722,6 +734,7 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+        ThemeManager.applyAccent(dialog);
     }
 
     private void showTrashNoteDialog(Note note) {
@@ -742,6 +755,7 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
                         (d, which) -> confirmDeleteForever(note))
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+        ThemeManager.applyAccent(dialog);
         dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setTextColor(
                 ThemeManager.color(this, R.attr.notesError));
     }
@@ -769,6 +783,7 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+        ThemeManager.applyAccent(dialog);
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(
                 ThemeManager.color(this, R.attr.notesError));
     }
@@ -781,6 +796,7 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
                 .setPositiveButton(R.string.empty_trash, (d, which) -> emptyTrash())
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+        ThemeManager.applyAccent(dialog);
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(
                 ThemeManager.color(this, R.attr.notesError));
     }

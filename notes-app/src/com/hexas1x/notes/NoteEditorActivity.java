@@ -254,6 +254,7 @@ public class NoteEditorActivity extends Activity {
                 .setNegativeButton(R.string.cancel, null)
                 .create();
         dialog.show();
+        ThemeManager.applyAccent(dialog);
         Ui.tap(dialog.getButton(AlertDialog.BUTTON_NEUTRAL), v -> {
             dialog.dismiss();
             FolderDialogs.showCreate(this, db, name -> setFolder(db.insertFolder(name)));
@@ -490,6 +491,7 @@ public class NoteEditorActivity extends Activity {
         formatEnd = end;
 
         View popupView = LayoutInflater.from(this).inflate(R.layout.popup_format, null);
+        ThemeManager.applyAccent(popupView);
         PopupWindow popup = new PopupWindow(
                 popupView,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -685,6 +687,7 @@ public class NoteEditorActivity extends Activity {
                         (d, which) -> deletePermanently())
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+        ThemeManager.applyAccent(dialog);
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(
                 ThemeManager.color(this, R.attr.notesError));
     }
@@ -708,10 +711,10 @@ public class NoteEditorActivity extends Activity {
     }
 
     private void confirmMoveToTrash() {
-        new AlertDialog.Builder(this)
+        AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle(R.string.trash_note_title)
                 .setMessage(R.string.trash_note_message)
-                .setPositiveButton(R.string.move_to_trash, (dialog, which) -> {
+                .setPositiveButton(R.string.move_to_trash, (d, which) -> {
                     deleted = true;
                     handler.removeCallbacksAndMessages(null);
                     if (created) {
@@ -723,6 +726,7 @@ public class NoteEditorActivity extends Activity {
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+        ThemeManager.applyAccent(dialog);
     }
 
     @Override

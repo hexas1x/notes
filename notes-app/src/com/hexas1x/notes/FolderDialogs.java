@@ -83,6 +83,7 @@ public final class FolderDialogs {
                 }));
 
         dialog.show();
+        ThemeManager.applyAccent(dialog);
         input.requestFocus();
         if (dialog.getWindow() != null) {
             dialog.getWindow().setSoftInputMode(

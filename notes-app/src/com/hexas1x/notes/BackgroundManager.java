@@ -133,9 +133,9 @@ public final class BackgroundManager {
         }
     }
 
-    /** Accent-derived app background, but a softer shade than buttons. */
+    /** Accent-tinted app background: самый спокойный оттенок палитры. */
     public static int appBackgroundColor(Context context) {
-        return ThemeManager.color(context, R.attr.notesPrimaryContainer);
+        return ThemeManager.color(context, R.attr.notesBackground);
     }
 
     private static Drawable currentBackground(Context context) {

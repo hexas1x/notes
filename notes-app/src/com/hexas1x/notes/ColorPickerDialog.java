@@ -130,6 +130,7 @@ public final class ColorPickerDialog {
         }));
 
         dialog.show();
+        ThemeManager.applyAccent(dialog);
     }
 
     /** Приоритет текстового ввода, если он валиден; иначе цвет с холста. */

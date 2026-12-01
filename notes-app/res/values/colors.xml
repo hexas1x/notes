@@ -1,26 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Базовые нейтральные поверхности. Оттенок акцента добавляется
+         программно в ThemeManager, поэтому здесь нет «оранжевой» основы. -->
     <!-- Светлые поверхности -->
-    <color name="light_background">#FFF8F5</color>
+    <color name="light_background">#F7F7F8</color>
     <color name="light_surface_card">#FFFFFF</color>
-    <color name="light_on_surface">#201A17</color>
-    <color name="light_surface_variant">#F2DFD3</color>
-    <color name="light_on_surface_variant">#52443C</color>
-    <color name="light_outline">#85736A</color>
-    <color name="light_outline_variant">#D8C2B7</color>
-    <color name="light_divider">#1FD8C2B7</color>
+    <color name="light_on_surface">#1A1A1C</color>
+    <color name="light_surface_variant">#ECECEE</color>
+    <color name="light_on_surface_variant">#4A4A4F</color>
+    <color name="light_outline">#7A7A80</color>
+    <color name="light_outline_variant">#C8C8CE</color>
+    <color name="light_divider">#1FC8C8CE</color>
     <color name="light_error">#BA1A1A</color>
     <color name="light_on_error">#FFFFFF</color>
 
     <!-- Тёмные поверхности -->
-    <color name="dark_background">#1A120D</color>
-    <color name="dark_surface_card">#2A211C</color>
-    <color name="dark_on_surface">#F0E0D6</color>
-    <color name="dark_surface_variant">#4F3A2E</color>
-    <color name="dark_on_surface_variant">#D8C2B7</color>
-    <color name="dark_outline">#A08D80</color>
-    <color name="dark_outline_variant">#52443C</color>
-    <color name="dark_divider">#33A08D80</color>
+    <color name="dark_background">#121214</color>
+    <color name="dark_surface_card">#1E1E21</color>
+    <color name="dark_on_surface">#ECECEF</color>
+    <color name="dark_surface_variant">#2A2A2E</color>
+    <color name="dark_on_surface_variant">#C4C4CA</color>
+    <color name="dark_outline">#909096</color>
+    <color name="dark_outline_variant">#4A4A50</color>
+    <color name="dark_divider">#33909096</color>
     <color name="dark_error">#FFB4AB</color>
     <color name="dark_on_error">#690005</color>
 

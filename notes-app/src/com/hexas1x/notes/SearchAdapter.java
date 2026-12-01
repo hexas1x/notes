@@ -98,6 +98,7 @@ public class SearchAdapter extends BaseAdapter {
                     ? (TextView) convertView
                     : (TextView) inflater.inflate(R.layout.item_search_header, parent, false);
             header.setText((String) items.get(position));
+            ThemeManager.applyAccent(header);
             return header;
         }
         if (type == TYPE_FOLDER) {
@@ -105,6 +106,7 @@ public class SearchAdapter extends BaseAdapter {
                     ? convertView
                     : inflater.inflate(R.layout.item_search_folder, parent, false);
             bindFolder(view, (Folder) items.get(position));
+            ThemeManager.applyAccent(view);
             return view;
         }
 

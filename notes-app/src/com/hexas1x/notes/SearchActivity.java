@@ -42,12 +42,12 @@ public class SearchActivity extends Activity implements SearchAdapter.Listener {
 
     private boolean foldersFirst = true;
     private boolean emptyVisible;
-    private int appliedTheme;
+    private String appliedTheme;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ThemeManager.apply(this);
-        appliedTheme = ThemeManager.themeRes(this);
+        appliedTheme = ThemeManager.themeSignature(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_search);
         Ui.applyInsets(findViewById(R.id.root));
@@ -103,7 +103,7 @@ public class SearchActivity extends Activity implements SearchAdapter.Listener {
     @Override
     protected void onResume() {
         super.onResume();
-        if (ThemeManager.themeRes(this) != appliedTheme) {
+        if (!ThemeManager.themeSignature(this).equals(appliedTheme)) {
             recreate();
             return;
         }
@@ -232,6 +232,7 @@ public class SearchActivity extends Activity implements SearchAdapter.Listener {
                 : R.drawable.bg_icon_button_active);
         filterButton.setImageTintList(ColorStateList.valueOf(ThemeManager.color(this,
                 foldersFirst ? R.attr.notesOnSurfaceVariant : R.attr.notesPrimary)));
+        ThemeManager.applyAccent(filterButton);
         filterButton.setContentDescription(getString(foldersFirst
                 ? R.string.search_sort_folders_first
                 : R.string.search_sort_notes_first));

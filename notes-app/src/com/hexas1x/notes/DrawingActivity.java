@@ -18,11 +18,6 @@ public class DrawingActivity extends Activity {
 
     public static final String EXTRA_DRAWING_PATH = "drawing_path";
 
-    private static final int[] COLORS = {
-            Color.BLACK, Color.WHITE, 0xFFBA1A1A, 0xFF9A4500, 0xFF7A5800,
-            0xFF006D3B, 0xFF0061A4, 0xFF6750A4, 0xFFB3261E, 0xFF006A6A
-    };
-
     private static final float[] WIDTHS_DP = {3f, 6f, 12f, 24f};
 
     private DrawingView drawingView;
@@ -64,8 +59,16 @@ public class DrawingActivity extends Activity {
                 R.id.color_0, R.id.color_1, R.id.color_2, R.id.color_3, R.id.color_4,
                 R.id.color_5, R.id.color_6, R.id.color_7, R.id.color_8, R.id.color_9
         };
-        for (int i = 0; i < ids.length && i < COLORS.length; i++) {
-            final int color = COLORS[i];
+        // Оранжевый по умолчанию больше не зашит: его место занимает акцент.
+        int[] colors = {
+                Color.BLACK, Color.WHITE,
+                ThemeManager.color(this, R.attr.notesError),
+                ThemeManager.color(this, R.attr.notesPrimary),
+                ThemeManager.color(this, R.attr.notesPrimaryContainer),
+                0xFF006D3B, 0xFF0061A4, 0xFF6750A4, 0xFFB3261E, 0xFF006A6A
+        };
+        for (int i = 0; i < ids.length && i < colors.length; i++) {
+            final int color = colors[i];
             View swatch = findViewById(ids[i]);
             swatch.setBackgroundTintList(ColorStateList.valueOf(color));
             swatch.setOnClickListener(v -> {
