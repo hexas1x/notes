@@ -38,13 +38,17 @@
     <string name="stroke_width">Толщина</string>
     <string name="draw_save_error">Не удалось сохранить рисунок</string>
     <string name="accent_section">Акцентный цвет</string>
-    <string name="accent_hint">Цвет применяется к кнопкам, иконкам, чипам и выделению.</string>
+    <string name="accent_hint">Акцент применяется к кнопкам, иконкам, чипам, выделению и фону; фон отдельным оттенком, не тем же цветом кнопок.</string>
     <string name="accent_orange">Оранжевый</string>
     <string name="accent_blue">Синий</string>
     <string name="accent_green">Зелёный</string>
     <string name="accent_purple">Фиолетовый</string>
     <string name="accent_red">Красный</string>
     <string name="accent_teal">Бирюзовый</string>
+    <string name="accent_amber">Янтарный</string>
+    <string name="accent_indigo">Индиго</string>
+    <string name="accent_cyan">Циан</string>
+    <string name="accent_lime">Лайм</string>
     <string name="all_notes">Все</string>
     <string name="no_folder">Без папки</string>
     <string name="new_folder">Новая папка</string>
@@ -135,16 +139,6 @@
     <string name="wallpaper_desc">Меняет только самый нижний фон, карточки и панели не трогает</string>
     <string name="wallpaper_source">Картинка фона</string>
     <string name="wallpaper_pick">Выбрать картинку</string>
-    <string name="wallpaper_color">Цвет фона</string>
     <string name="wallpaper_no_source">Путь не выбран</string>
     <string name="wallpaper_invalid">Нужны PNG, JPG/JPEG или WebP</string>
-    <string name="wallpaper_hint">Когда включено: выбрать системный файл PNG/JPG/JPEG/WebP или задать цвет фона. Карточки и панели остаются как в Material 3.</string>
-    <string name="wallpaper_color_theme">Тема приложения</string>
-    <string name="wallpaper_color_white">Белый</string>
-    <string name="wallpaper_color_black">Чёрный</string>
-    <string name="wallpaper_color_gray">Серый</string>
-    <string name="wallpaper_color_cream">Кремовый</string>
-    <string name="wallpaper_color_green">Тёмно-зелёный</string>
-    <string name="wallpaper_color_blue">Тёмно-синий</string>
-    <string name="wallpaper_color_purple">Фиолетовый</string>
 </resources>

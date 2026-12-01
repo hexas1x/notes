@@ -423,6 +423,156 @@
                             android:visibility="invisible" />
                     </FrameLayout>
                 </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:id="@+id/accent_amber"
+                        android:layout_width="0dp"
+                        android:layout_height="64dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_row"
+                        android:clickable="true"
+                        android:contentDescription="@string/accent_amber"
+                        android:focusable="true">
+
+                        <View
+                            android:id="@+id/ring_amber"
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_swatch_ring"
+                            android:visibility="gone" />
+
+                        <View
+                            android:id="@+id/dot_amber"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_swatch" />
+
+                        <ImageView
+                            android:id="@+id/check_amber"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_check"
+                            android:tint="#FFFFFF"
+                            android:visibility="invisible" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/accent_indigo"
+                        android:layout_width="0dp"
+                        android:layout_height="64dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_row"
+                        android:clickable="true"
+                        android:contentDescription="@string/accent_indigo"
+                        android:focusable="true">
+
+                        <View
+                            android:id="@+id/ring_indigo"
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_swatch_ring"
+                            android:visibility="gone" />
+
+                        <View
+                            android:id="@+id/dot_indigo"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_swatch" />
+
+                        <ImageView
+                            android:id="@+id/check_indigo"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_check"
+                            android:tint="#FFFFFF"
+                            android:visibility="invisible" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/accent_cyan"
+                        android:layout_width="0dp"
+                        android:layout_height="64dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_row"
+                        android:clickable="true"
+                        android:contentDescription="@string/accent_cyan"
+                        android:focusable="true">
+
+                        <View
+                            android:id="@+id/ring_cyan"
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_swatch_ring"
+                            android:visibility="gone" />
+
+                        <View
+                            android:id="@+id/dot_cyan"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_swatch" />
+
+                        <ImageView
+                            android:id="@+id/check_cyan"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_check"
+                            android:tint="#FFFFFF"
+                            android:visibility="invisible" />
+                    </FrameLayout>
+
+                    <FrameLayout
+                        android:id="@+id/accent_lime"
+                        android:layout_width="0dp"
+                        android:layout_height="64dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_row"
+                        android:clickable="true"
+                        android:contentDescription="@string/accent_lime"
+                        android:focusable="true">
+
+                        <View
+                            android:id="@+id/ring_lime"
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_swatch_ring"
+                            android:visibility="gone" />
+
+                        <View
+                            android:id="@+id/dot_lime"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_swatch" />
+
+                        <ImageView
+                            android:id="@+id/check_lime"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_check"
+                            android:tint="#FFFFFF"
+                            android:visibility="invisible" />
+                    </FrameLayout>
+                </LinearLayout>
             </LinearLayout>
 
             <TextView
@@ -564,44 +714,8 @@
                             android:textSize="13sp" />
                     </LinearLayout>
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <View
-                            android:id="@+id/wallpaper_color_swatch"
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:layout_marginEnd="10dp"
-                            android:background="@drawable/bg_swatch" />
-
-                        <Button
-                            android:id="@+id/btn_wallpaper_color"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:background="@drawable/bg_text_button"
-                            android:minHeight="0dp"
-                            android:paddingStart="12dp"
-                            android:paddingEnd="12dp"
-                            android:text="@string/wallpaper_color"
-                            android:textAllCaps="false"
-                            android:textColor="?attr/notesPrimary"
-                            android:textSize="13sp" />
-                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:lineSpacingExtra="2dp"
-                android:text="@string/wallpaper_hint"
-                android:textColor="?attr/notesOnSurfaceVariant"
-                android:textSize="13sp" />
 
             <TextView
                 android:layout_width="wrap_content"

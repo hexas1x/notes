@@ -13,6 +13,10 @@ public final class ThemeManager {
     public static final String ACCENT_PURPLE = "purple";
     public static final String ACCENT_PINK = "pink";
     public static final String ACCENT_TEAL = "teal";
+    public static final String ACCENT_AMBER = "amber";
+    public static final String ACCENT_INDIGO = "indigo";
+    public static final String ACCENT_CYAN = "cyan";
+    public static final String ACCENT_LIME = "lime";
 
     public static final String[] ACCENTS = {
             ACCENT_ORANGE,
@@ -20,7 +24,11 @@ public final class ThemeManager {
             ACCENT_GREEN,
             ACCENT_PURPLE,
             ACCENT_PINK,
-            ACCENT_TEAL
+            ACCENT_TEAL,
+            ACCENT_AMBER,
+            ACCENT_INDIGO,
+            ACCENT_CYAN,
+            ACCENT_LIME
     };
 
     private static final String PREFS = "notes_settings";
@@ -61,6 +69,14 @@ public final class ThemeManager {
                 return dark ? R.style.Theme_Notes_Dark_Pink : R.style.Theme_Notes_Light_Pink;
             case ACCENT_TEAL:
                 return dark ? R.style.Theme_Notes_Dark_Teal : R.style.Theme_Notes_Light_Teal;
+            case ACCENT_AMBER:
+                return dark ? R.style.Theme_Notes_Dark_Amber : R.style.Theme_Notes_Light_Amber;
+            case ACCENT_INDIGO:
+                return dark ? R.style.Theme_Notes_Dark_Indigo : R.style.Theme_Notes_Light_Indigo;
+            case ACCENT_CYAN:
+                return dark ? R.style.Theme_Notes_Dark_Cyan : R.style.Theme_Notes_Light_Cyan;
+            case ACCENT_LIME:
+                return dark ? R.style.Theme_Notes_Dark_Lime : R.style.Theme_Notes_Light_Lime;
             default:
                 return dark ? R.style.Theme_Notes_Dark : R.style.Theme_Notes_Light;
         }
@@ -94,6 +110,14 @@ public final class ThemeManager {
                 return context.getColor(dark ? R.color.pink_dark_primary : R.color.pink_light_primary);
             case ACCENT_TEAL:
                 return context.getColor(dark ? R.color.teal_dark_primary : R.color.teal_light_primary);
+            case ACCENT_AMBER:
+                return context.getColor(dark ? R.color.amber_dark_primary : R.color.amber_light_primary);
+            case ACCENT_INDIGO:
+                return context.getColor(dark ? R.color.indigo_dark_primary : R.color.indigo_light_primary);
+            case ACCENT_CYAN:
+                return context.getColor(dark ? R.color.cyan_dark_primary : R.color.cyan_light_primary);
+            case ACCENT_LIME:
+                return context.getColor(dark ? R.color.lime_dark_primary : R.color.lime_light_primary);
             default:
                 return context.getColor(dark ? R.color.orange_dark_primary : R.color.orange_light_primary);
         }
@@ -115,6 +139,10 @@ public final class ThemeManager {
             case ACCENT_PURPLE:
             case ACCENT_PINK:
             case ACCENT_TEAL:
+            case ACCENT_AMBER:
+            case ACCENT_INDIGO:
+            case ACCENT_CYAN:
+            case ACCENT_LIME:
                 return true;
             default:
                 return false;

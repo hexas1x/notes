@@ -91,6 +91,50 @@
         <item name="notesRipple">@color/teal_light_ripple</item>
     </style>
 
+    <style name="Theme.Notes.Light.Amber" parent="Theme.Notes.Light">
+        <item name="android:colorAccent">@color/amber_light_primary</item>
+        <item name="android:colorControlActivated">@color/amber_light_primary</item>
+        <item name="android:colorControlHighlight">@color/amber_light_ripple</item>
+        <item name="notesPrimary">@color/amber_light_primary</item>
+        <item name="notesOnPrimary">@color/amber_light_on_primary</item>
+        <item name="notesPrimaryContainer">@color/amber_light_container</item>
+        <item name="notesOnPrimaryContainer">@color/amber_light_on_container</item>
+        <item name="notesRipple">@color/amber_light_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.Light.Indigo" parent="Theme.Notes.Light">
+        <item name="android:colorAccent">@color/indigo_light_primary</item>
+        <item name="android:colorControlActivated">@color/indigo_light_primary</item>
+        <item name="android:colorControlHighlight">@color/indigo_light_ripple</item>
+        <item name="notesPrimary">@color/indigo_light_primary</item>
+        <item name="notesOnPrimary">@color/indigo_light_on_primary</item>
+        <item name="notesPrimaryContainer">@color/indigo_light_container</item>
+        <item name="notesOnPrimaryContainer">@color/indigo_light_on_container</item>
+        <item name="notesRipple">@color/indigo_light_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.Light.Cyan" parent="Theme.Notes.Light">
+        <item name="android:colorAccent">@color/cyan_light_primary</item>
+        <item name="android:colorControlActivated">@color/cyan_light_primary</item>
+        <item name="android:colorControlHighlight">@color/cyan_light_ripple</item>
+        <item name="notesPrimary">@color/cyan_light_primary</item>
+        <item name="notesOnPrimary">@color/cyan_light_on_primary</item>
+        <item name="notesPrimaryContainer">@color/cyan_light_container</item>
+        <item name="notesOnPrimaryContainer">@color/cyan_light_on_container</item>
+        <item name="notesRipple">@color/cyan_light_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.Light.Lime" parent="Theme.Notes.Light">
+        <item name="android:colorAccent">@color/lime_light_primary</item>
+        <item name="android:colorControlActivated">@color/lime_light_primary</item>
+        <item name="android:colorControlHighlight">@color/lime_light_ripple</item>
+        <item name="notesPrimary">@color/lime_light_primary</item>
+        <item name="notesOnPrimary">@color/lime_light_on_primary</item>
+        <item name="notesPrimaryContainer">@color/lime_light_container</item>
+        <item name="notesOnPrimaryContainer">@color/lime_light_on_container</item>
+        <item name="notesRipple">@color/lime_light_ripple</item>
+    </style>
+
     <style name="Theme.Notes.Dark.Base" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:colorAccent">@color/orange_dark_primary</item>
         <item name="android:colorControlActivated">@color/orange_dark_primary</item>
@@ -180,6 +224,50 @@
         <item name="notesPrimaryContainer">@color/teal_dark_container</item>
         <item name="notesOnPrimaryContainer">@color/teal_dark_on_container</item>
         <item name="notesRipple">@color/teal_dark_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.Dark.Amber" parent="Theme.Notes.Dark">
+        <item name="android:colorAccent">@color/amber_dark_primary</item>
+        <item name="android:colorControlActivated">@color/amber_dark_primary</item>
+        <item name="android:colorControlHighlight">@color/amber_dark_ripple</item>
+        <item name="notesPrimary">@color/amber_dark_primary</item>
+        <item name="notesOnPrimary">@color/amber_dark_on_primary</item>
+        <item name="notesPrimaryContainer">@color/amber_dark_container</item>
+        <item name="notesOnPrimaryContainer">@color/amber_dark_on_container</item>
+        <item name="notesRipple">@color/amber_dark_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.Dark.Indigo" parent="Theme.Notes.Dark">
+        <item name="android:colorAccent">@color/indigo_dark_primary</item>
+        <item name="android:colorControlActivated">@color/indigo_dark_primary</item>
+        <item name="android:colorControlHighlight">@color/indigo_dark_ripple</item>
+        <item name="notesPrimary">@color/indigo_dark_primary</item>
+        <item name="notesOnPrimary">@color/indigo_dark_on_primary</item>
+        <item name="notesPrimaryContainer">@color/indigo_dark_container</item>
+        <item name="notesOnPrimaryContainer">@color/indigo_dark_on_container</item>
+        <item name="notesRipple">@color/indigo_dark_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.Dark.Cyan" parent="Theme.Notes.Dark">
+        <item name="android:colorAccent">@color/cyan_dark_primary</item>
+        <item name="android:colorControlActivated">@color/cyan_dark_primary</item>
+        <item name="android:colorControlHighlight">@color/cyan_dark_ripple</item>
+        <item name="notesPrimary">@color/cyan_dark_primary</item>
+        <item name="notesOnPrimary">@color/cyan_dark_on_primary</item>
+        <item name="notesPrimaryContainer">@color/cyan_dark_container</item>
+        <item name="notesOnPrimaryContainer">@color/cyan_dark_on_container</item>
+        <item name="notesRipple">@color/cyan_dark_ripple</item>
+    </style>
+
+    <style name="Theme.Notes.Dark.Lime" parent="Theme.Notes.Dark">
+        <item name="android:colorAccent">@color/lime_dark_primary</item>
+        <item name="android:colorControlActivated">@color/lime_dark_primary</item>
+        <item name="android:colorControlHighlight">@color/lime_dark_ripple</item>
+        <item name="notesPrimary">@color/lime_dark_primary</item>
+        <item name="notesOnPrimary">@color/lime_dark_on_primary</item>
+        <item name="notesPrimaryContainer">@color/lime_dark_container</item>
+        <item name="notesOnPrimaryContainer">@color/lime_dark_on_container</item>
+        <item name="notesRipple">@color/lime_dark_ripple</item>
     </style>
 
     <style name="Theme.Notes.WindowAnimation" parent="@android:style/Animation.Activity">

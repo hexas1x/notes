@@ -95,4 +95,52 @@
     <color name="teal_dark_container">#004F4F</color>
     <color name="teal_dark_on_container">#9CF1F0</color>
     <color name="teal_dark_ripple">#3380D5D4</color>
+
+    <!-- Янтарный -->
+    <color name="amber_light_primary">#8F5000</color>
+    <color name="amber_light_on_primary">#FFFFFF</color>
+    <color name="amber_light_container">#FFDCBE</color>
+    <color name="amber_light_on_container">#2D1600</color>
+    <color name="amber_light_ripple">#1F8F5000</color>
+    <color name="amber_dark_primary">#FFB870</color>
+    <color name="amber_dark_on_primary">#4A2800</color>
+    <color name="amber_dark_container">#6B3B00</color>
+    <color name="amber_dark_on_container">#FFDCBE</color>
+    <color name="amber_dark_ripple">#33FFB870</color>
+
+    <!-- Индиго -->
+    <color name="indigo_light_primary">#4355B9</color>
+    <color name="indigo_light_on_primary">#FFFFFF</color>
+    <color name="indigo_light_container">#DDE1FF</color>
+    <color name="indigo_light_on_container">#00165B</color>
+    <color name="indigo_light_ripple">#1F4355B9</color>
+    <color name="indigo_dark_primary">#BAC3FF</color>
+    <color name="indigo_dark_on_primary">#1E2C8F</color>
+    <color name="indigo_dark_container">#3142A8</color>
+    <color name="indigo_dark_on_container">#DDE1FF</color>
+    <color name="indigo_dark_ripple">#33BAC3FF</color>
+
+    <!-- Циан -->
+    <color name="cyan_light_primary">#006874</color>
+    <color name="cyan_light_on_primary">#FFFFFF</color>
+    <color name="cyan_light_container">#97F0FF</color>
+    <color name="cyan_light_on_container">#001F24</color>
+    <color name="cyan_light_ripple">#1F006874</color>
+    <color name="cyan_dark_primary">#4FD8EB</color>
+    <color name="cyan_dark_on_primary">#00363D</color>
+    <color name="cyan_dark_container">#004F58</color>
+    <color name="cyan_dark_on_container">#97F0FF</color>
+    <color name="cyan_dark_ripple">#334FD8EB</color>
+
+    <!-- Лайм -->
+    <color name="lime_light_primary">#5C6400</color>
+    <color name="lime_light_on_primary">#FFFFFF</color>
+    <color name="lime_light_container">#DDED8E</color>
+    <color name="lime_light_on_container">#1A1D00</color>
+    <color name="lime_light_ripple">#1F5C6400</color>
+    <color name="lime_dark_primary">#C1CD61</color>
+    <color name="lime_dark_on_primary">#2E3300</color>
+    <color name="lime_dark_container">#444900</color>
+    <color name="lime_dark_on_container">#DDED8E</color>
+    <color name="lime_dark_ripple">#33C1CD61</color>
 </resources>

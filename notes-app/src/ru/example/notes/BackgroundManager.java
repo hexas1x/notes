@@ -5,9 +5,11 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Color;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
 import android.net.Uri;
 import android.view.Gravity;
 import android.view.View;
@@ -18,17 +20,14 @@ import java.util.Locale;
 /**
  * Custom app background. Only ever replaces the root view background; child
  * panels, cards, notes, controls and Material 3 surfaces stay untouched.
+ * No separate background-color system: accent color drives the app background,
+ * image wallpaper replaces only the root background and is dimmed slightly.
  */
 public final class BackgroundManager {
     public static final String PREFS = "notes_settings";
     public static final String KEY_ENABLED = "custom_wallpaper";
-    public static final String KEY_MODE = "wallpaper_mode";
     public static final String KEY_URI = "wallpaper_uri";
     public static final String KEY_SOURCE = "wallpaper_source";
-    public static final String KEY_COLOR = "wallpaper_color";
-
-    public static final String MODE_IMAGE = "image";
-    public static final String MODE_COLOR = "color";
 
     // Android's built-in BitmapFactory already decodes these; no extra libs.
     public static final String[] SUPPORTED_MIME_TYPES = {
@@ -37,6 +36,9 @@ public final class BackgroundManager {
     private static final String[] SUPPORTED_EXTENSIONS = {
             ".png", ".jpg", ".jpeg", ".webp"
     };
+
+    /** Semi-transparent scrim over image wallpaper so panels don't become soup. */
+    private static final int WALLPAPER_SCRIM_ALPHA = 150;
 
     private BackgroundManager() {
     }
@@ -49,16 +51,6 @@ public final class BackgroundManager {
         prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply();
     }
 
-    public static String mode(Context context) {
-        String mode = prefs(context).getString(KEY_MODE, MODE_IMAGE);
-        return MODE_COLOR.equals(mode) ? MODE_COLOR : MODE_IMAGE;
-    }
-
-    public static void setMode(Context context, String mode) {
-        prefs(context).edit().putString(KEY_MODE,
-                MODE_COLOR.equals(mode) ? MODE_COLOR : MODE_IMAGE).apply();
-    }
-
     public static Uri wallpaperUri(Context context) {
         String value = prefs(context).getString(KEY_URI, null);
         return value == null || value.isEmpty() ? null : Uri.parse(value);
@@ -68,24 +60,11 @@ public final class BackgroundManager {
         return prefs(context).getString(KEY_SOURCE, "");
     }
 
-    public static int wallpaperColor(Context context) {
-        int fallback = ThemeManager.color(context, R.attr.notesBackground);
-        return prefs(context).getInt(KEY_COLOR, fallback);
-    }
-
-    public static void setWallpaperColor(Context context, int color) {
-        prefs(context).edit()
-                .putInt(KEY_COLOR, color)
-                .putString(KEY_MODE, MODE_COLOR)
-                .apply();
-    }
-
     public static boolean setWallpaperImage(Context context, Uri uri, String source) {
         if (!isSupportedImage(context, uri)) return false;
         prefs(context).edit()
                 .putString(KEY_URI, uri.toString())
                 .putString(KEY_SOURCE, source == null ? uri.toString() : source)
-                .putString(KEY_MODE, MODE_IMAGE)
                 .apply();
         return true;
     }
@@ -141,30 +120,39 @@ public final class BackgroundManager {
         if (background != null) {
             root.setBackground(background);
         } else {
-            root.setBackgroundColor(ThemeManager.color(context, R.attr.notesBackground));
+            root.setBackgroundColor(appBackgroundColor(context));
         }
+    }
+
+    /** Accent-derived app background, but a softer shade than buttons. */
+    public static int appBackgroundColor(Context context) {
+        return ThemeManager.color(context, R.attr.notesPrimaryContainer);
     }
 
     private static Drawable currentBackground(Context context) {
         if (!isEnabled(context)) return null;
-
-        if (MODE_COLOR.equals(mode(context))) {
-            return new ColorDrawable(wallpaperColor(context));
-        }
-
         Uri uri = wallpaperUri(context);
         if (uri == null) return null;
 
         Bitmap bitmap = decode(context, uri);
         if (bitmap == null) return null;
 
-        BitmapDrawable drawable = new BitmapDrawable(context.getResources(), bitmap);
-        drawable.setGravity(Gravity.FILL);
-        drawable.setTileModeX(null);
-        drawable.setTileModeY(null);
-        drawable.setFilterBitmap(true);
-        drawable.mutate();
-        return drawable;
+        BitmapDrawable image = new BitmapDrawable(context.getResources(), bitmap);
+        image.setGravity(Gravity.FILL);
+        image.setTileModeX(null);
+        image.setTileModeY(null);
+        image.setFilterBitmap(true);
+        image.mutate();
+
+        int scrimColor = withAlpha(appBackgroundColor(context), WALLPAPER_SCRIM_ALPHA);
+        Drawable scrim = new ColorDrawable(scrimColor);
+        LayerDrawable layered = new LayerDrawable(new Drawable[]{image, scrim});
+        layered.setLayerInset(1, 0, 0, 0, 0);
+        return layered;
+    }
+
+    private static int withAlpha(int color, int alpha) {
+        return Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color));
     }
 
     private static Bitmap decode(Context context, Uri uri) {

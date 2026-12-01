@@ -1,10 +1,8 @@
 package ru.example.notes;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.res.ColorStateList;
-import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -23,7 +21,11 @@ public class SettingsActivity extends Activity {
             R.id.accent_green,
             R.id.accent_purple,
             R.id.accent_pink,
-            R.id.accent_teal
+            R.id.accent_teal,
+            R.id.accent_amber,
+            R.id.accent_indigo,
+            R.id.accent_cyan,
+            R.id.accent_lime
     };
 
     private static final int[] RING_IDS = {
@@ -32,7 +34,11 @@ public class SettingsActivity extends Activity {
             R.id.ring_green,
             R.id.ring_purple,
             R.id.ring_pink,
-            R.id.ring_teal
+            R.id.ring_teal,
+            R.id.ring_amber,
+            R.id.ring_indigo,
+            R.id.ring_cyan,
+            R.id.ring_lime
     };
 
     private static final int[] DOT_IDS = {
@@ -41,7 +47,11 @@ public class SettingsActivity extends Activity {
             R.id.dot_green,
             R.id.dot_purple,
             R.id.dot_pink,
-            R.id.dot_teal
+            R.id.dot_teal,
+            R.id.dot_amber,
+            R.id.dot_indigo,
+            R.id.dot_cyan,
+            R.id.dot_lime
     };
 
     private static final int[] CHECK_IDS = {
@@ -50,7 +60,11 @@ public class SettingsActivity extends Activity {
             R.id.check_green,
             R.id.check_purple,
             R.id.check_pink,
-            R.id.check_teal
+            R.id.check_teal,
+            R.id.check_amber,
+            R.id.check_indigo,
+            R.id.check_cyan,
+            R.id.check_lime
     };
 
     @Override
@@ -141,7 +155,6 @@ public class SettingsActivity extends Activity {
         toggle.setOnClickListener(listener);
 
         findViewById(R.id.btn_pick_wallpaper).setOnClickListener(v -> pickWallpaper());
-        findViewById(R.id.btn_wallpaper_color).setOnClickListener(v -> showColorDialog());
         updateWallpaperRows();
     }
 
@@ -152,9 +165,6 @@ public class SettingsActivity extends Activity {
         String source = BackgroundManager.wallpaperSource(this);
         ((android.widget.TextView) findViewById(R.id.wallpaper_source)).setText(
                 source.isEmpty() ? getString(R.string.wallpaper_no_source) : source);
-
-        findViewById(R.id.wallpaper_color_swatch).setBackgroundColor(
-                BackgroundManager.wallpaperColor(this));
     }
 
     private void pickWallpaper() {
@@ -169,40 +179,6 @@ public class SettingsActivity extends Activity {
         } catch (Exception e) {
             Toast.makeText(this, R.string.wallpaper_invalid, Toast.LENGTH_SHORT).show();
         }
-    }
-
-    private void showColorDialog() {
-        int current = BackgroundManager.wallpaperColor(this);
-        int themeBackground = ThemeManager.color(this, R.attr.notesBackground);
-        CharSequence[] names = {
-                getString(R.string.wallpaper_color_theme),
-                getString(R.string.wallpaper_color_white),
-                getString(R.string.wallpaper_color_black),
-                getString(R.string.wallpaper_color_gray),
-                getString(R.string.wallpaper_color_cream),
-                getString(R.string.wallpaper_color_green),
-                getString(R.string.wallpaper_color_blue),
-                getString(R.string.wallpaper_color_purple)
-        };
-        int[] colors = {
-                themeBackground, Color.WHITE, Color.BLACK, 0xFF757575,
-                0xFFFFF7E6, 0xFF1B5E20, 0xFF0D47A1, 0xFF8E24AA
-        };
-        int checked = -1;
-        for (int i = 0; i < colors.length; i++) {
-            if (colors[i] == current) checked = i;
-        }
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.wallpaper_color)
-                .setSingleChoiceItems(names, checked, (dialog, which) -> {
-                    BackgroundManager.setWallpaperColor(this, colors[which]);
-                    BackgroundManager.setEnabled(this, true);
-                    updateWallpaperRows();
-                    applyWallpaper();
-                    dialog.dismiss();
-                })
-                .setNegativeButton(R.string.cancel, null)
-                .show();
     }
 
     @Override
