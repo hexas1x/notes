@@ -155,12 +155,26 @@ public class SettingsActivity extends Activity {
         toggle.setOnClickListener(listener);
 
         findViewById(R.id.btn_pick_wallpaper).setOnClickListener(v -> pickWallpaper());
+
+        Switch scrimToggle = findViewById(R.id.switch_wallpaper_scrim);
+        scrimToggle.setChecked(BackgroundManager.isScrimEnabled(this));
+        applySwitchTints(scrimToggle);
+        View.OnClickListener scrimListener = v -> {
+            boolean scrim = !BackgroundManager.isScrimEnabled(this);
+            BackgroundManager.setScrimEnabled(this, scrim);
+            scrimToggle.setChecked(scrim);
+            applyWallpaper();
+        };
+        findViewById(R.id.row_wallpaper_scrim).setOnClickListener(scrimListener);
+        scrimToggle.setOnClickListener(scrimListener);
+
         updateWallpaperRows();
     }
 
     private void updateWallpaperRows() {
         boolean enabled = BackgroundManager.isEnabled(this);
         findViewById(R.id.row_wallpaper_source).setVisibility(enabled ? View.VISIBLE : View.GONE);
+        findViewById(R.id.row_wallpaper_scrim).setVisibility(enabled ? View.VISIBLE : View.GONE);
 
         String source = BackgroundManager.wallpaperSource(this);
         ((android.widget.TextView) findViewById(R.id.wallpaper_source)).setText(

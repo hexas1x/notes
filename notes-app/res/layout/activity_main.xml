@@ -262,7 +262,7 @@
                     android:minWidth="18dp"
                     android:paddingStart="4dp"
                     android:paddingEnd="4dp"
-                    android:textColor="?attr/notesOnError"
+                    android:textColor="?attr/notesOnPrimaryContainer"
                     android:textSize="10sp"
                     android:textStyle="bold" />
             </FrameLayout>

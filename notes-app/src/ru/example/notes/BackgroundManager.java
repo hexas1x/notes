@@ -28,6 +28,7 @@ public final class BackgroundManager {
     public static final String KEY_ENABLED = "custom_wallpaper";
     public static final String KEY_URI = "wallpaper_uri";
     public static final String KEY_SOURCE = "wallpaper_source";
+    public static final String KEY_SCRIM = "wallpaper_scrim";
 
     // Android's built-in BitmapFactory already decodes these; no extra libs.
     public static final String[] SUPPORTED_MIME_TYPES = {
@@ -49,6 +50,14 @@ public final class BackgroundManager {
 
     public static void setEnabled(Context context, boolean enabled) {
         prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply();
+    }
+
+    public static boolean isScrimEnabled(Context context) {
+        return prefs(context).getBoolean(KEY_SCRIM, true);
+    }
+
+    public static void setScrimEnabled(Context context, boolean enabled) {
+        prefs(context).edit().putBoolean(KEY_SCRIM, enabled).apply();
     }
 
     public static Uri wallpaperUri(Context context) {
@@ -143,6 +152,8 @@ public final class BackgroundManager {
         image.setTileModeY(null);
         image.setFilterBitmap(true);
         image.mutate();
+
+        if (!isScrimEnabled(context)) return image;
 
         int scrimColor = withAlpha(appBackgroundColor(context), WALLPAPER_SCRIM_ALPHA);
         Drawable scrim = new ColorDrawable(scrimColor);

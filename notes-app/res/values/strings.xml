@@ -141,4 +141,6 @@
     <string name="wallpaper_pick">Выбрать картинку</string>
     <string name="wallpaper_no_source">Путь не выбран</string>
     <string name="wallpaper_invalid">Нужны PNG, JPG/JPEG или WebP</string>
+    <string name="wallpaper_scrim">Наложение цвета</string>
+    <string name="wallpaper_scrim_desc">Лёгкая подложка акцента поверх картинки</string>
 </resources>
