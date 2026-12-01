@@ -84,6 +84,7 @@
             android:padding="10dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_restore"
+            android:stateListAnimator="@animator/icon_press"
             android:tint="?attr/notesPrimary" />
 
         <ImageButton
@@ -97,6 +98,7 @@
             android:padding="10dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_delete"
+            android:stateListAnimator="@animator/icon_press"
             android:tint="?attr/notesError" />
     </LinearLayout>
 </LinearLayout>

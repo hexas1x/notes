@@ -1,9 +1,10 @@
-package ru.example.notes;
+package com.hexas1x.notes;
 
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.transition.TransitionManager;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
@@ -43,7 +44,7 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
     private View folderScroll;
     private View btnAdd;
     private View btnEmptyTrash;
-    private View bottomNav;
+    private ViewGroup bottomNav;
     private View navNotes;
     private View navTrash;
     private View navNotesIconBox;
@@ -53,14 +54,13 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
     private TextView navNotesLabel;
     private TextView navTrashLabel;
     private TextView trashBadge;
-    private int appliedTheme;
+    private String appliedTheme;
     private View selectedChipView;
 
     private final List<Folder> folders = new ArrayList<>();
     private long selectedFolder = FOLDER_ALL;
     private int currentTab = TAB_NOTES;
     private int trashCount;
-    private boolean navShown;
 
     private final TrashAdapter.Listener trashListener = new TrashAdapter.Listener() {
         @Override
@@ -82,7 +82,7 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ThemeManager.apply(this);
-        appliedTheme = ThemeManager.themeRes(this);
+        appliedTheme = ThemeManager.themeSignature(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         Ui.applyInsets(findViewById(R.id.root));
@@ -110,6 +110,7 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
         bottomNav = findViewById(R.id.bottom_nav);
         navNotes = findViewById(R.id.nav_notes);
         navTrash = findViewById(R.id.nav_trash);
+        View navSettings = findViewById(R.id.nav_settings);
         navNotesIconBox = findViewById(R.id.nav_notes_icon_box);
         navTrashIconBox = findViewById(R.id.nav_trash_icon_box);
         navNotesIcon = findViewById(R.id.nav_notes_icon);
@@ -121,15 +122,15 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
         list.setAdapter(adapter);
         list.setEmptyView(emptyView);
 
-        btnAdd.setOnClickListener(v -> openEditor(0));
-        findViewById(R.id.btn_search).setOnClickListener(v ->
+        Ui.tap(btnAdd, v -> openEditor(0));
+        Ui.tap(findViewById(R.id.btn_search), v ->
                 startActivityForResult(new Intent(this, SearchActivity.class), REQUEST_SEARCH));
-        findViewById(R.id.btn_settings).setOnClickListener(v ->
-                startActivity(new Intent(this, SettingsActivity.class)));
-        btnEmptyTrash.setOnClickListener(v -> confirmEmptyTrash());
-        navNotes.setOnClickListener(v -> selectTab(TAB_NOTES));
-        navTrash.setOnClickListener(v -> selectTab(TAB_TRASH));
+        Ui.tap(btnEmptyTrash, v -> confirmEmptyTrash());
+        Ui.tap(navNotes, v -> selectTab(TAB_NOTES));
+        Ui.tap(navTrash, v -> selectTab(TAB_TRASH));
+        Ui.tap(navSettings, v -> startActivity(new Intent(this, SettingsActivity.class)));
         navNotes.setContentDescription(getString(R.string.app_name));
+        navSettings.setContentDescription(getString(R.string.settings));
 
         updateSearchVisibility();
         playEntrance();
@@ -163,14 +164,6 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
                     .start();
         }
 
-        View settings = findViewById(R.id.btn_settings);
-        settings.setAlpha(0f);
-        settings.animate()
-                .alpha(1f)
-                .setStartDelay(80)
-                .setDuration(240)
-                .start();
-
         View chips = findViewById(R.id.folder_scroll);
         chips.setAlpha(0f);
         chips.setTranslationY(Ui.dp(this, 8));
@@ -193,18 +186,34 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
                 .setDuration(320)
                 .setInterpolator(new OvershootInterpolator(1.1f))
                 .start();
+
+        // Нижняя панель всегда на месте — просто выезжает снизу при старте.
+        bottomNav.post(() -> {
+            bottomNav.setVisibility(View.VISIBLE);
+            bottomNav.setAlpha(0f);
+            bottomNav.setTranslationY(Ui.dp(this, 96));
+            bottomNav.animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setStartDelay(100)
+                    .setDuration(420)
+                    .setInterpolator(new DecelerateInterpolator())
+                    .start();
+        });
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        if (ThemeManager.themeRes(this) != appliedTheme) {
+        if (!ThemeManager.themeSignature(this).equals(appliedTheme)) {
             recreate();
             return;
         }
         updateSearchVisibility();
-        BackgroundManager.apply(findViewById(R.id.root));
+        View root = findViewById(R.id.root);
+        BackgroundManager.apply(root);
         reload();
+        ThemeManager.applyAccent(root);
     }
 
     private void updateSearchVisibility() {
@@ -236,24 +245,37 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
 
     private void selectTab(int tab) {
         if (currentTab == tab) return;
-        if (tab == TAB_TRASH && db.getTrashCount() == 0) return;
+        int direction = tab > currentTab ? 1 : -1;
         currentTab = tab;
         reload();
         list.setSelection(0);
+        animateTabSwitch(direction);
+    }
+
+    /** Плавная смена контента при переключении вкладок. */
+    private void animateTabSwitch(int direction) {
+        list.animate().cancel();
+        list.setAlpha(0f);
+        list.setTranslationX(direction * Ui.dp(this, 28));
+        list.post(() -> list.animate()
+                .alpha(1f)
+                .translationX(0f)
+                .setDuration(300)
+                .setInterpolator(new DecelerateInterpolator())
+                .start());
     }
 
     private void reload() {
         trashCount = db.getTrashCount();
-        if (currentTab == TAB_TRASH && trashCount == 0) {
-            currentTab = TAB_NOTES;
-        }
 
         if (currentTab == TAB_TRASH) {
             showTrash();
         } else {
             showNotes();
         }
-        updateBottomNav(trashCount > 0);
+        updateBottomNav();
+        // Переигрываем анимацию появления элементов списка.
+        list.scheduleLayoutAnimation();
     }
 
     private void showNotes() {
@@ -359,6 +381,7 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
         chip.setLayoutParams(params);
 
         chip.setOnClickListener(v -> {
+            Ui.haptic(v);
             if (folder != null && selectedFolder == folder.id) {
                 showFolderActions(folder);
             } else {
@@ -376,6 +399,7 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
             selectedChipView = chip;
         }
         folderChips.addView(chip);
+        ThemeManager.applyAccent(chip);
     }
 
     private void addNewFolderChip() {
@@ -398,7 +422,10 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         params.setMarginEnd(Ui.dp(this, 8));
         chip.setLayoutParams(params);
-        chip.setOnClickListener(v -> showCreateFolderDialog());
+        chip.setOnClickListener(v -> {
+            Ui.haptic(v);
+            showCreateFolderDialog();
+        });
         folderChips.addView(chip);
     }
 
@@ -524,67 +551,56 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
         });
     }
 
-    private void updateBottomNav(boolean show) {
-        trashBadge.setText(trashCount > 99 ? "99+" : String.valueOf(trashCount));
+    /**
+     * Нижняя панель всегда видна. Здесь только обновляем содержимое:
+     * бейдж корзины, выбранную вкладку, отступы списка и позицию FAB.
+     */
+    private void updateBottomNav() {
+        if (bottomNav == null) return;
+        bottomNav.setVisibility(View.VISIBLE);
+        updateTrashBadge(trashCount);
         navTrash.setContentDescription(getString(
                 R.string.trash_nav_content_description, trashCount));
         updateNavSelection();
-
-        if (show == navShown) {
-            if (show) {
-                bottomNav.setVisibility(View.VISIBLE);
-                bottomNav.setAlpha(1f);
-                bottomNav.setTranslationY(0f);
-            }
-            updateListBottomPadding(show);
-            updateFabPosition(show);
-            return;
-        }
-
-        navShown = show;
-        updateListBottomPadding(show);
-        updateFabPosition(show);
-
-        if (show) {
-            bottomNav.animate().cancel();
-            bottomNav.setVisibility(View.VISIBLE);
-            bottomNav.setAlpha(0f);
-            bottomNav.setTranslationY(Ui.dp(this, 96));
-            bottomNav.animate()
-                    .alpha(1f)
-                    .translationY(0f)
-                    .setDuration(320)
-                    .setInterpolator(new OvershootInterpolator(1.1f))
-                    .start();
-        } else {
-            bottomNav.animate().cancel();
-            bottomNav.animate()
-                    .alpha(0f)
-                    .translationY(Ui.dp(this, 96))
-                    .setDuration(220)
-                    .setInterpolator(new DecelerateInterpolator())
-                    .withEndAction(() -> bottomNav.setVisibility(View.GONE))
-                    .start();
-        }
+        updateListBottomPadding();
+        updateFabPosition();
     }
 
-    private void updateListBottomPadding(boolean withNav) {
-        int bottom = Ui.dp(this, withNav ? 176 : 96);
+    /** Бейдж корзины «выпрыгивает» при изменении числа. */
+    private void updateTrashBadge(int count) {
+        String text = count > 99 ? "99+" : String.valueOf(count);
+        if (text.contentEquals(trashBadge.getText())) return;
+        trashBadge.setText(text);
+        trashBadge.animate().cancel();
+        trashBadge.setScaleX(0.5f);
+        trashBadge.setScaleY(0.5f);
+        trashBadge.animate()
+                .scaleX(1f)
+                .scaleY(1f)
+                .setDuration(320)
+                .setInterpolator(new OvershootInterpolator(2.2f))
+                .start();
+    }
+
+    private void updateListBottomPadding() {
         list.setPadding(
                 list.getPaddingLeft(),
                 list.getPaddingTop(),
                 list.getPaddingRight(),
-                bottom);
+                Ui.dp(this, 176));
     }
 
-    private void updateFabPosition(boolean withNav) {
-        btnAdd.setTranslationY(withNav ? -Ui.dp(this, 92) : 0f);
+    private void updateFabPosition() {
+        btnAdd.setTranslationY(-Ui.dp(this, 92));
     }
 
     private void updateNavSelection() {
         boolean notes = currentTab == TAB_NOTES;
         int active = ThemeManager.color(this, R.attr.notesPrimary);
         int inactive = ThemeManager.color(this, R.attr.notesOnSurfaceVariant);
+
+        // Плавно перемещаем индикатор и перекрашиваем выбранную вкладку.
+        TransitionManager.beginDelayedTransition(bottomNav);
 
         navNotesIconBox.setBackgroundResource(
                 notes ? R.drawable.bg_nav_indicator : 0);

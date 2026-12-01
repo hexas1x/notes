@@ -1,4 +1,4 @@
-package ru.example.notes;
+package com.hexas1x.notes;
 
 public class Note {
     public long id;

@@ -117,7 +117,8 @@
                         android:layout_height="wrap_content"
                         android:buttonTint="?attr/notesPrimary"
                         android:clickable="false"
-                        android:focusable="false" />
+                        android:focusable="false"
+                        android:saveEnabled="false" />
                 </LinearLayout>
 
                 <View
@@ -170,7 +171,8 @@
                         android:layout_height="wrap_content"
                         android:buttonTint="?attr/notesPrimary"
                         android:clickable="false"
-                        android:focusable="false" />
+                        android:focusable="false"
+                        android:saveEnabled="false" />
                 </LinearLayout>
 
             </LinearLayout>
@@ -573,6 +575,64 @@
                             android:visibility="invisible" />
                     </FrameLayout>
                 </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/row_custom_accent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_row"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="56dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="10dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="8dp"
+                    android:saveEnabled="false">
+
+                    <FrameLayout
+                        android:layout_width="44dp"
+                        android:layout_height="44dp">
+
+                        <View
+                            android:id="@+id/ring_custom"
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_swatch_ring"
+                            android:visibility="gone" />
+
+                        <View
+                            android:id="@+id/dot_custom"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_swatch" />
+
+                        <ImageView
+                            android:id="@+id/check_custom"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_check"
+                            android:tint="#FFFFFF"
+                            android:visibility="invisible" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="@string/custom_accent"
+                        android:textColor="?attr/notesOnSurface"
+                        android:textSize="15sp" />
+                </LinearLayout>
             </LinearLayout>
 
             <TextView
@@ -647,6 +707,7 @@
                         android:layout_height="wrap_content"
                         android:clickable="true"
                         android:focusable="true"
+                        android:saveEnabled="false"
                         android:showText="false" />
                 </LinearLayout>
 
@@ -759,6 +820,7 @@
                             android:layout_height="wrap_content"
                             android:clickable="true"
                             android:focusable="true"
+                            android:saveEnabled="false"
                             android:showText="false" />
                     </LinearLayout>
                 </LinearLayout>
@@ -827,6 +889,7 @@
                         android:layout_height="wrap_content"
                         android:clickable="true"
                         android:focusable="true"
+                        android:saveEnabled="false"
                         android:showText="false" />
                 </LinearLayout>
             </LinearLayout>

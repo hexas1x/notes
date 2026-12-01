@@ -77,7 +77,7 @@
             android:tint="?attr/notesPrimary" />
     </LinearLayout>
 
-    <ru.example.notes.DrawingView
+    <com.hexas1x.notes.DrawingView
         android:id="@+id/drawing_view"
         android:layout_width="match_parent"
         android:layout_height="0dp"

@@ -1,4 +1,4 @@
-package ru.example.notes;
+package com.hexas1x.notes;
 
 import android.content.Context;
 import android.view.HapticFeedbackConstants;
@@ -96,14 +96,24 @@ public class TrashAdapter extends BaseAdapter {
         holder.deletedAt.setTextColor(
                 ThemeManager.color(context, R.attr.notesOnSurfaceVariant));
 
-        holder.root.setOnClickListener(v -> listener.onTrashNoteClick(note));
+        holder.root.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            listener.onTrashNoteClick(note);
+        });
         holder.root.setOnLongClickListener(v -> {
             v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
             listener.onTrashNoteClick(note);
             return true;
         });
-        holder.restore.setOnClickListener(v -> listener.onRestore(note));
-        holder.deleteForever.setOnClickListener(v -> listener.onDeleteForever(note));
+        holder.restore.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            listener.onRestore(note);
+        });
+        holder.deleteForever.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            listener.onDeleteForever(note);
+        });
+        ThemeManager.applyAccent(view);
         return view;
     }
 

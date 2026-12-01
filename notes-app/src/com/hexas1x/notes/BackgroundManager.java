@@ -1,4 +1,4 @@
-package ru.example.notes;
+package com.hexas1x.notes;
 
 import android.content.ContentResolver;
 import android.content.Context;

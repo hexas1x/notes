@@ -1,8 +1,9 @@
-package ru.example.notes;
+package com.hexas1x.notes;
 
 import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
+import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.WindowInsets;
 import android.widget.TextView;
@@ -18,6 +19,33 @@ public final class Ui {
 
     public static int dp(Context context, float value) {
         return Math.round(value * context.getResources().getDisplayMetrics().density);
+    }
+
+    /** Лёгкий тактильный отклик (короткая вибрация) для нажимаемых элементов. */
+    public static void haptic(View view) {
+        haptic(view, HapticFeedbackConstants.VIRTUAL_KEY);
+    }
+
+    /** Тактильный отклик заданного типа; тихо игнорирует недоступные устройства. */
+    public static void haptic(View view, int type) {
+        if (view == null) return;
+        try {
+            view.performHapticFeedback(type);
+        } catch (Exception ignored) {
+        }
+    }
+
+    /**
+     * Навесить клик-обработчик с тактильным откликом.
+     * Анимация нажатия берётся из stateListAnimator элемента, здесь только вибрация.
+     */
+    public static void tap(View view, View.OnClickListener listener) {
+        if (view == null) return;
+        view.setHapticFeedbackEnabled(true);
+        view.setOnClickListener(v -> {
+            haptic(v);
+            listener.onClick(v);
+        });
     }
 
     @SuppressWarnings("deprecation")
@@ -38,6 +66,7 @@ public final class Ui {
             return insets;
         });
         BackgroundManager.apply(root);
+        root.post(() -> ThemeManager.applyAccent(root));
         root.requestApplyInsets();
     }
 

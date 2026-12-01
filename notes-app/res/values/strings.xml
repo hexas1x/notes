@@ -49,6 +49,13 @@
     <string name="accent_indigo">Индиго</string>
     <string name="accent_cyan">Циан</string>
     <string name="accent_lime">Лайм</string>
+    <string name="custom_accent">Свой цвет</string>
+    <string name="color_picker_title">Выбор цвета</string>
+    <string name="color_hex_hint">HEX: #RRGGBB или #AARRGGBB</string>
+    <string name="color_rgb_hint">RGB: (0, 0, 0)</string>
+    <string name="color_input_hint">Можно водить по холсту, тыкать пальцем, вводить HEX или RGB (0,0,0).</string>
+    <string name="apply">Применить</string>
+    <string name="invalid_color">Некорректный цвет</string>
     <string name="all_notes">Все</string>
     <string name="no_folder">Без папки</string>
     <string name="new_folder">Новая папка</string>

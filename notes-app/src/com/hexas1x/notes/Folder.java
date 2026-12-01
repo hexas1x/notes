@@ -1,4 +1,4 @@
-package ru.example.notes;
+package com.hexas1x.notes;
 
 public class Folder {
     public long id;

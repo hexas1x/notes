@@ -6,8 +6,12 @@
 /notes-app/Notes.apk
 /notes-app/Notes.apk.idsig
 
-# Signing key, not committed
+# Signing keys, not committed
 /notes-app/debug.keystore
+/notes-app/release.keystore
+/notes-app/*.keystore
+/notes-app/*.jks
+/notes-app/*.p12
 
 # OS noise
 .DS_Store

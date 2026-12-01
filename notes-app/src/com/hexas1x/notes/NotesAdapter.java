@@ -1,4 +1,4 @@
-package ru.example.notes;
+package com.hexas1x.notes;
 
 import android.content.Context;
 import android.view.HapticFeedbackConstants;
@@ -115,12 +115,16 @@ public class NotesAdapter extends BaseAdapter {
             holder.folder.setVisibility(View.GONE);
         }
 
-        holder.root.setOnClickListener(v -> listener.onNoteClick(note));
+        holder.root.setOnClickListener(v -> {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            listener.onNoteClick(note);
+        });
         holder.root.setOnLongClickListener(v -> {
             v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
             listener.onNoteLongClick(note);
             return true;
         });
+        ThemeManager.applyAccent(view);
         return view;
     }
 

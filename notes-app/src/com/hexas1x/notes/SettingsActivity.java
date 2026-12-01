@@ -1,4 +1,4 @@
-package ru.example.notes;
+package com.hexas1x.notes;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -74,7 +74,7 @@ public class SettingsActivity extends Activity {
         setContentView(R.layout.activity_settings);
         Ui.applyInsets(findViewById(R.id.root));
 
-        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
+        Ui.tap(findViewById(R.id.btn_back), v -> finish());
         setupThemeRows();
         setupAccents();
         setupSearchRow();
@@ -82,19 +82,51 @@ public class SettingsActivity extends Activity {
         playEntrance();
     }
 
-    private void setupThemeRows() {
-        boolean dark = ThemeManager.isDark(this);
-        ((RadioButton) findViewById(R.id.radio_light)).setChecked(!dark);
-        ((RadioButton) findViewById(R.id.radio_dark)).setChecked(dark);
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // После восстановления view-состояния и возвращения на экран
+        // снова выставляем индикаторы по реальным настройкам.
+        syncThemeSelection();
+        syncSearchSwitch();
+        syncWallpaperSwitches();
+        ThemeManager.applyAccent(findViewById(R.id.root));
+    }
 
-        findViewById(R.id.row_light).setOnClickListener(v -> selectTheme(false));
-        findViewById(R.id.row_dark).setOnClickListener(v -> selectTheme(true));
+    private void setupThemeRows() {
+        syncThemeSelection();
+
+        Ui.tap(findViewById(R.id.row_light), v -> selectTheme(false));
+        Ui.tap(findViewById(R.id.row_dark), v -> selectTheme(true));
     }
 
     private void selectTheme(boolean dark) {
-        if (ThemeManager.isDark(this) == dark) return;
+        if (ThemeManager.isDark(this) == dark) {
+            syncThemeSelection();
+            return;
+        }
         ThemeManager.setDark(this, dark);
+        syncThemeSelection();
         recreate();
+    }
+
+    /**
+     * Синхронизировать кружок выбора темы с реально сохранённой темой.
+     * Нужно после recreate(): Android восстанавливает сохранённое состояние view
+     * уже после onCreate, иначе радиокнопка может остаться на старой теме.
+     */
+    private void syncThemeSelection() {
+        boolean dark = ThemeManager.isDark(this);
+        RadioButton light = findViewById(R.id.radio_light);
+        RadioButton darkRadio = findViewById(R.id.radio_dark);
+        // Сначала снимаем выбор с неактивной, потом ставим на активную.
+        if (dark) {
+            light.setChecked(false);
+            darkRadio.setChecked(true);
+        } else {
+            darkRadio.setChecked(false);
+            light.setChecked(true);
+        }
     }
 
     private void setupAccents() {
@@ -113,8 +145,30 @@ public class SettingsActivity extends Activity {
             boolean active = accent.equals(selected);
             check.setVisibility(active ? View.VISIBLE : View.INVISIBLE);
             findViewById(RING_IDS[i]).setVisibility(active ? View.VISIBLE : View.GONE);
-            findViewById(ITEM_IDS[i]).setOnClickListener(v -> selectAccent(accent));
+            Ui.tap(findViewById(ITEM_IDS[i]), v -> selectAccent(accent));
         }
+        setupCustomAccentRow(selected);
+    }
+
+    private void setupCustomAccentRow(String selected) {
+        boolean active = ThemeManager.ACCENT_CUSTOM.equals(selected);
+
+        View dot = findViewById(R.id.dot_custom);
+        dot.setBackgroundTintList(ColorStateList.valueOf(ThemeManager.customColor(this)));
+
+        ImageView check = findViewById(R.id.check_custom);
+        check.setColorFilter(ThemeManager.contrastOn(ThemeManager.customColor(this)));
+        check.setVisibility(active ? View.VISIBLE : View.INVISIBLE);
+        findViewById(R.id.ring_custom).setVisibility(active ? View.VISIBLE : View.GONE);
+
+        Ui.tap(findViewById(R.id.row_custom_accent), v -> openCustomColorPicker());
+    }
+
+    private void openCustomColorPicker() {
+        ColorPickerDialog.show(this, ThemeManager.customColor(this), color -> {
+            ThemeManager.setCustomColor(this, color);
+            recreate();
+        });
     }
 
     private void selectAccent(String accent) {
@@ -126,10 +180,11 @@ public class SettingsActivity extends Activity {
     private void setupSearchRow() {
         Switch toggle = findViewById(R.id.switch_search);
         View row = findViewById(R.id.row_search);
-        toggle.setChecked(AppSettings.isSearchEnabled(this));
+        syncSearchSwitch();
         applySwitchTints(toggle);
 
         View.OnClickListener listener = v -> {
+            Ui.haptic(v, android.view.HapticFeedbackConstants.CONTEXT_CLICK);
             boolean enabled = !AppSettings.isSearchEnabled(this);
             AppSettings.setSearchEnabled(this, enabled);
             toggle.setChecked(enabled);
@@ -138,13 +193,19 @@ public class SettingsActivity extends Activity {
         toggle.setOnClickListener(listener);
     }
 
+    private void syncSearchSwitch() {
+        Switch toggle = findViewById(R.id.switch_search);
+        toggle.setChecked(AppSettings.isSearchEnabled(this));
+        applySwitchTints(toggle);
+    }
+
     private void setupWallpaperRows() {
         Switch toggle = findViewById(R.id.switch_wallpaper);
         View row = findViewById(R.id.row_wallpaper);
-        toggle.setChecked(BackgroundManager.isEnabled(this));
-        applySwitchTints(toggle);
+        syncWallpaperSwitches();
 
         View.OnClickListener listener = v -> {
+            Ui.haptic(v, android.view.HapticFeedbackConstants.CONTEXT_CLICK);
             boolean enabled = !BackgroundManager.isEnabled(this);
             BackgroundManager.setEnabled(this, enabled);
             toggle.setChecked(enabled);
@@ -154,12 +215,11 @@ public class SettingsActivity extends Activity {
         row.setOnClickListener(listener);
         toggle.setOnClickListener(listener);
 
-        findViewById(R.id.btn_pick_wallpaper).setOnClickListener(v -> pickWallpaper());
+        Ui.tap(findViewById(R.id.btn_pick_wallpaper), v -> pickWallpaper());
 
         Switch scrimToggle = findViewById(R.id.switch_wallpaper_scrim);
-        scrimToggle.setChecked(BackgroundManager.isScrimEnabled(this));
-        applySwitchTints(scrimToggle);
         View.OnClickListener scrimListener = v -> {
+            Ui.haptic(v, android.view.HapticFeedbackConstants.CONTEXT_CLICK);
             boolean scrim = !BackgroundManager.isScrimEnabled(this);
             BackgroundManager.setScrimEnabled(this, scrim);
             scrimToggle.setChecked(scrim);
@@ -167,6 +227,19 @@ public class SettingsActivity extends Activity {
         };
         findViewById(R.id.row_wallpaper_scrim).setOnClickListener(scrimListener);
         scrimToggle.setOnClickListener(scrimListener);
+
+        updateWallpaperRows();
+    }
+
+    /** Синхронизировать все переключатели обои/наложение с сохранёнными настройками. */
+    private void syncWallpaperSwitches() {
+        Switch toggle = findViewById(R.id.switch_wallpaper);
+        toggle.setChecked(BackgroundManager.isEnabled(this));
+        applySwitchTints(toggle);
+
+        Switch scrimToggle = findViewById(R.id.switch_wallpaper_scrim);
+        scrimToggle.setChecked(BackgroundManager.isScrimEnabled(this));
+        applySwitchTints(scrimToggle);
 
         updateWallpaperRows();
     }

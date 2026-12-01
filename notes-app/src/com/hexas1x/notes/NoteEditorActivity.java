@@ -1,4 +1,4 @@
-package ru.example.notes;
+package com.hexas1x.notes;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -138,15 +138,15 @@ public class NoteEditorActivity extends Activity {
         titleEdit.addTextChangedListener(watcher);
         bodyEdit.addTextChangedListener(watcher);
 
-        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
-        findViewById(R.id.btn_image).setOnClickListener(v -> pickImage());
-        findViewById(R.id.btn_draw).setOnClickListener(v ->
+        Ui.tap(findViewById(R.id.btn_back), v -> finish());
+        Ui.tap(findViewById(R.id.btn_image), v -> pickImage());
+        Ui.tap(findViewById(R.id.btn_draw), v ->
                 startActivityForResult(new Intent(this, DrawingActivity.class), REQUEST_DRAWING));
-        findViewById(R.id.btn_format).setOnClickListener(this::showFormatMenu);
-        findViewById(R.id.btn_delete).setOnClickListener(v -> handleDeleteClick());
+        Ui.tap(findViewById(R.id.btn_format), this::showFormatMenu);
+        Ui.tap(findViewById(R.id.btn_delete), v -> handleDeleteClick());
         findViewById(R.id.btn_delete).setContentDescription(getString(
                 isNew ? R.string.delete_forever : R.string.delete_note));
-        findViewById(R.id.folder_chip).setOnClickListener(v -> showFolderPicker());
+        Ui.tap(findViewById(R.id.folder_chip), v -> showFolderPicker());
         updateFolderChip();
 
         if (isNew) {
@@ -254,7 +254,7 @@ public class NoteEditorActivity extends Activity {
                 .setNegativeButton(R.string.cancel, null)
                 .create();
         dialog.show();
-        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> {
+        Ui.tap(dialog.getButton(AlertDialog.BUTTON_NEUTRAL), v -> {
             dialog.dismiss();
             FolderDialogs.showCreate(this, db, name -> setFolder(db.insertFolder(name)));
         });
@@ -500,22 +500,22 @@ public class NoteEditorActivity extends Activity {
         popup.setElevation(Ui.dp(this, 8));
         popup.setInputMethodMode(PopupWindow.INPUT_METHOD_NOT_NEEDED);
 
-        popupView.findViewById(R.id.fmt_bold).setOnClickListener(v -> toggleStyle(Typeface.BOLD));
-        popupView.findViewById(R.id.fmt_italic).setOnClickListener(v -> toggleStyle(Typeface.ITALIC));
-        popupView.findViewById(R.id.fmt_underline).setOnClickListener(v -> toggleSimple(UnderlineSpan.class, new UnderlineSpan()));
-        popupView.findViewById(R.id.fmt_strike).setOnClickListener(v -> toggleSimple(StrikethroughSpan.class, new StrikethroughSpan()));
+        Ui.tap(popupView.findViewById(R.id.fmt_bold), v -> toggleStyle(Typeface.BOLD));
+        Ui.tap(popupView.findViewById(R.id.fmt_italic), v -> toggleStyle(Typeface.ITALIC));
+        Ui.tap(popupView.findViewById(R.id.fmt_underline), v -> toggleSimple(UnderlineSpan.class, new UnderlineSpan()));
+        Ui.tap(popupView.findViewById(R.id.fmt_strike), v -> toggleSimple(StrikethroughSpan.class, new StrikethroughSpan()));
 
-        popupView.findViewById(R.id.size_small).setOnClickListener(v -> setTextSize(0.85f));
-        popupView.findViewById(R.id.size_normal).setOnClickListener(v -> setTextSize(1.0f));
-        popupView.findViewById(R.id.size_large).setOnClickListener(v -> setTextSize(1.2f));
-        popupView.findViewById(R.id.size_xlarge).setOnClickListener(v -> setTextSize(1.4f));
+        Ui.tap(popupView.findViewById(R.id.size_small), v -> setTextSize(0.85f));
+        Ui.tap(popupView.findViewById(R.id.size_normal), v -> setTextSize(1.0f));
+        Ui.tap(popupView.findViewById(R.id.size_large), v -> setTextSize(1.2f));
+        Ui.tap(popupView.findViewById(R.id.size_xlarge), v -> setTextSize(1.4f));
 
-        popupView.findViewById(R.id.font_sans).setOnClickListener(v -> setFont("sans-serif"));
-        popupView.findViewById(R.id.font_serif).setOnClickListener(v -> setFont("serif"));
-        popupView.findViewById(R.id.font_mono).setOnClickListener(v -> setFont("monospace"));
-        popupView.findViewById(R.id.font_condensed).setOnClickListener(v -> setFont("sans-serif-condensed"));
+        Ui.tap(popupView.findViewById(R.id.font_sans), v -> setFont("sans-serif"));
+        Ui.tap(popupView.findViewById(R.id.font_serif), v -> setFont("serif"));
+        Ui.tap(popupView.findViewById(R.id.font_mono), v -> setFont("monospace"));
+        Ui.tap(popupView.findViewById(R.id.font_condensed), v -> setFont("sans-serif-condensed"));
 
-        popupView.findViewById(R.id.fmt_clear).setOnClickListener(v -> clearFormatting());
+        Ui.tap(popupView.findViewById(R.id.fmt_clear), v -> clearFormatting());
 
         popup.showAsDropDown(anchor, 0, Ui.dp(this, 8), Gravity.END);
     }

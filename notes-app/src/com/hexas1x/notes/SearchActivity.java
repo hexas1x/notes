@@ -1,4 +1,4 @@
-package ru.example.notes;
+package com.hexas1x.notes;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -87,8 +87,8 @@ public class SearchActivity extends Activity implements SearchAdapter.Listener {
             }
         });
 
-        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
-        filterButton.setOnClickListener(v -> toggleOrder());
+        Ui.tap(findViewById(R.id.btn_back), v -> finish());
+        Ui.tap(filterButton, v -> toggleOrder());
         findViewById(R.id.search_field).setOnClickListener(v -> {
             input.requestFocus();
             showKeyboard();

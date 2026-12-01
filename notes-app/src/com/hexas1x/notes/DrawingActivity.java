@@ -1,4 +1,4 @@
-package ru.example.notes;
+package com.hexas1x.notes;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -46,15 +46,15 @@ public class DrawingActivity extends Activity {
         drawingView.setStrokeColor(ThemeManager.color(this, R.attr.notesOnSurface));
         updateWidthIndicator();
 
-        findViewById(R.id.btn_back).setOnClickListener(v -> finish());
-        findViewById(R.id.btn_undo).setOnClickListener(v -> drawingView.undo());
-        findViewById(R.id.btn_redo).setOnClickListener(v -> drawingView.redo());
-        findViewById(R.id.btn_clear).setOnClickListener(v -> drawingView.clearCanvas());
-        findViewById(R.id.btn_save).setOnClickListener(v -> save());
+        Ui.tap(findViewById(R.id.btn_back), v -> finish());
+        Ui.tap(findViewById(R.id.btn_undo), v -> drawingView.undo());
+        Ui.tap(findViewById(R.id.btn_redo), v -> drawingView.redo());
+        Ui.tap(findViewById(R.id.btn_clear), v -> drawingView.clearCanvas());
+        Ui.tap(findViewById(R.id.btn_save), v -> save());
 
-        penButton.setOnClickListener(v -> setEraser(false));
-        eraserButton.setOnClickListener(v -> setEraser(true));
-        findViewById(R.id.btn_width).setOnClickListener(v -> cycleWidth());
+        Ui.tap(penButton, v -> setEraser(false));
+        Ui.tap(eraserButton, v -> setEraser(true));
+        Ui.tap(findViewById(R.id.btn_width), v -> cycleWidth());
         setupColors();
         updateToolButtons();
     }
@@ -69,6 +69,7 @@ public class DrawingActivity extends Activity {
             View swatch = findViewById(ids[i]);
             swatch.setBackgroundTintList(ColorStateList.valueOf(color));
             swatch.setOnClickListener(v -> {
+                Ui.haptic(v);
                 drawingView.setStrokeColor(color);
                 drawingView.setEraser(false);
                 updateToolButtons();

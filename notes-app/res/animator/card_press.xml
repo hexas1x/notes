@@ -3,12 +3,14 @@
     <item android:state_pressed="true">
         <set>
             <objectAnimator
-                android:duration="110"
+                android:duration="90"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
                 android:propertyName="scaleX"
                 android:valueTo="0.97"
                 android:valueType="floatType" />
             <objectAnimator
-                android:duration="110"
+                android:duration="90"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
                 android:propertyName="scaleY"
                 android:valueTo="0.97"
                 android:valueType="floatType" />
@@ -17,12 +19,14 @@
     <item>
         <set>
             <objectAnimator
-                android:duration="180"
+                android:duration="260"
+                android:interpolator="@android:interpolator/overshoot"
                 android:propertyName="scaleX"
                 android:valueTo="1"
                 android:valueType="floatType" />
             <objectAnimator
-                android:duration="180"
+                android:duration="260"
+                android:interpolator="@android:interpolator/overshoot"
                 android:propertyName="scaleY"
                 android:valueTo="1"
                 android:valueType="floatType" />

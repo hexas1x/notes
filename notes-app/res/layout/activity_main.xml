@@ -74,17 +74,7 @@
                 android:padding="12dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_search"
-                android:tint="?attr/notesOnSurface" />
-
-            <ImageButton
-                android:id="@+id/btn_settings"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_icon_button"
-                android:contentDescription="@string/settings"
-                android:padding="12dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_settings"
+                android:stateListAnimator="@animator/icon_press"
                 android:tint="?attr/notesOnSurface" />
         </LinearLayout>
 
@@ -123,7 +113,7 @@
                 android:paddingStart="16dp"
                 android:paddingTop="4dp"
                 android:paddingEnd="16dp"
-                android:paddingBottom="96dp"
+                android:paddingBottom="176dp"
                 android:scrollbars="none" />
 
             <LinearLayout
@@ -185,8 +175,7 @@
         android:background="@drawable/bg_bottom_nav"
         android:elevation="8dp"
         android:orientation="horizontal"
-        android:padding="8dp"
-        android:visibility="gone">
+        android:padding="8dp">
 
         <LinearLayout
             android:id="@+id/nav_notes"
@@ -197,7 +186,8 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:stateListAnimator="@animator/nav_press">
 
             <FrameLayout
                 android:id="@+id/nav_notes_icon_box"
@@ -235,7 +225,8 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:stateListAnimator="@animator/nav_press">
 
             <FrameLayout
                 android:id="@+id/nav_trash_icon_box"
@@ -274,6 +265,43 @@
                 android:layout_marginTop="2dp"
                 android:fontFamily="sans-serif-medium"
                 android:text="@string/trash"
+                android:textColor="?attr/notesOnSurfaceVariant"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_settings"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:stateListAnimator="@animator/nav_press">
+
+            <FrameLayout
+                android:layout_width="56dp"
+                android:layout_height="30dp">
+
+                <ImageView
+                    android:id="@+id/nav_settings_icon"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_settings"
+                    android:tint="?attr/notesOnSurfaceVariant" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/nav_settings_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="@string/settings"
                 android:textColor="?attr/notesOnSurfaceVariant"
                 android:textSize="11sp" />
         </LinearLayout>

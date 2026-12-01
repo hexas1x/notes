@@ -1,4 +1,4 @@
-package ru.example.notes;
+package com.hexas1x.notes;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -128,7 +128,10 @@ public class SearchAdapter extends BaseAdapter {
         count.setText(context.getResources().getQuantityString(
                 R.plurals.notes_count, notes, notes));
 
-        view.setOnClickListener(v -> listener.onFolderClick(folder));
+        view.setOnClickListener(v -> {
+            Ui.haptic(v);
+            listener.onFolderClick(folder);
+        });
     }
 
     private void bindNote(View view, Note note) {
@@ -170,7 +173,11 @@ public class SearchAdapter extends BaseAdapter {
             folder.setVisibility(View.GONE);
         }
 
-        view.setOnClickListener(v -> listener.onNoteClick(note));
+        view.setOnClickListener(v -> {
+            Ui.haptic(v);
+            listener.onNoteClick(note);
+        });
+        ThemeManager.applyAccent(view);
     }
 
     private static boolean hasPhoto(Note note) {
