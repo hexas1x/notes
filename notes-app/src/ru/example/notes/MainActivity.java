@@ -203,6 +203,7 @@ public class MainActivity extends Activity implements NotesAdapter.Listener {
             return;
         }
         updateSearchVisibility();
+        BackgroundManager.apply(findViewById(R.id.root));
         reload();
     }
 

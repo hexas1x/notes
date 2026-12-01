@@ -37,6 +37,7 @@ public final class Ui {
             view.setPadding(0, top, 0, bottom);
             return insets;
         });
+        BackgroundManager.apply(root);
         root.requestApplyInsets();
     }
 

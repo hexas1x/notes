@@ -747,6 +747,7 @@ public class NoteEditorActivity extends Activity {
         if (db != null && folderNameView != null) {
             updateFolderChip();
         }
+        BackgroundManager.apply(findViewById(R.id.root));
     }
 
     @Override

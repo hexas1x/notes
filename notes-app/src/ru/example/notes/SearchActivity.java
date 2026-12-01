@@ -107,6 +107,7 @@ public class SearchActivity extends Activity implements SearchAdapter.Listener {
             recreate();
             return;
         }
+        BackgroundManager.apply(findViewById(R.id.root));
         loadData();
         filter(input.getText().toString());
     }

@@ -130,4 +130,21 @@
     <string name="font_serif">С засечками</string>
     <string name="font_mono">Моноширинный</string>
     <string name="font_condensed">Узкий</string>
+    <string name="wallpaper_section">Кастомные обои</string>
+    <string name="wallpaper_title">Кастомные обои</string>
+    <string name="wallpaper_desc">Меняет только самый нижний фон, карточки и панели не трогает</string>
+    <string name="wallpaper_source">Картинка фона</string>
+    <string name="wallpaper_pick">Выбрать картинку</string>
+    <string name="wallpaper_color">Цвет фона</string>
+    <string name="wallpaper_no_source">Путь не выбран</string>
+    <string name="wallpaper_invalid">Нужны PNG, JPG/JPEG или WebP</string>
+    <string name="wallpaper_hint">Когда включено: выбрать системный файл PNG/JPG/JPEG/WebP или задать цвет фона. Карточки и панели остаются как в Material 3.</string>
+    <string name="wallpaper_color_theme">Тема приложения</string>
+    <string name="wallpaper_color_white">Белый</string>
+    <string name="wallpaper_color_black">Чёрный</string>
+    <string name="wallpaper_color_gray">Серый</string>
+    <string name="wallpaper_color_cream">Кремовый</string>
+    <string name="wallpaper_color_green">Тёмно-зелёный</string>
+    <string name="wallpaper_color_blue">Тёмно-синий</string>
+    <string name="wallpaper_color_purple">Фиолетовый</string>
 </resources>
