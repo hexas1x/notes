@@ -52,7 +52,7 @@ termux-open Notes.apk
 cp Notes.apk /sdcard/Download/Notes.apk
 ```
 
-Версия 1.7 (`versionCode 8`). Пакет переименован в `com.hexas1x.notes`
+Версия 1.8 (`versionCode 9`). Пакет переименован в `com.hexas1x.notes`
 (раньше `ru.example.notes`), поэтому это **отдельное приложение**: поверх старой
 версии `ru.example.notes` оно не ставится и данные не подхватывает. На чистой
 установке база создаётся сразу версии 3; миграции со старых версий базы 1 и 2
@@ -108,7 +108,7 @@ cp Notes.apk /sdcard/Download/Notes.apk
 ## Технические детали
 
 - package: `com.hexas1x.notes`
-- version: 1.7 (`versionCode 8`)
+- version: 1.8 (`versionCode 9`)
 - minSdk: 24 (Android 7.0)
 - targetSdk: 36 (Android 16)
 - сборка **release**: `android:debuggable="false"`, `d8 --release`, не debug

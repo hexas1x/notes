@@ -266,34 +266,42 @@ public class IconGen {
         BufferedImage img = canvas(192);
         Graphics2D g = graphics(img);
 
-        g.setColor(new Color(0, 0, 0, 38));
-        g.fill(new RoundRectangle2D.Float(16, 20, 160, 160, 40, 40));
+        // мягкая тень под иконкой
+        g.setColor(new Color(0, 0, 0, 46));
+        g.fill(new RoundRectangle2D.Float(12, 18, 168, 168, 42, 42));
 
+        // фиолетовый градиент вместо старого коричневого
         g.setPaint(new GradientPaint(
-                0, 0, new Color(0xC9, 0x6B, 0x1E),
-                192, 192, new Color(0x9A, 0x45, 0x00)));
-        g.fill(new RoundRectangle2D.Float(12, 12, 168, 168, 40, 40));
+                0, 0, new Color(0x9B, 0x70, 0xFF),
+                192, 192, new Color(0x4E, 0x1C, 0xA0)));
+        g.fill(new RoundRectangle2D.Float(10, 10, 172, 172, 42, 42));
+
+        // лист заметки
+        g.setColor(new Color(20, 8, 45, 45));
+        g.fill(new RoundRectangle2D.Float(53, 39, 90, 118, 14, 14));
+        g.setColor(Color.WHITE);
+        g.fill(new RoundRectangle2D.Float(51, 35, 90, 118, 14, 14));
+
+        // строки текста
+        g.setColor(new Color(0xD8, 0xD1, 0xF0));
+        g.fill(new RoundRectangle2D.Float(66, 58, 60, 5, 5, 5));
+        g.fill(new RoundRectangle2D.Float(66, 71, 48, 5, 5, 5));
+        g.fill(new RoundRectangle2D.Float(66, 84, 36, 5, 5, 5));
+
+        // блок с картинкой
+        g.setPaint(new GradientPaint(
+                66, 101, new Color(0x8B, 0x5C, 0xF6),
+                126, 134, new Color(0x5B, 0x21, 0xB6)));
+        g.fill(new RoundRectangle2D.Float(66, 101, 60, 33, 6, 6));
 
         g.setColor(Color.WHITE);
-        g.fill(new RoundRectangle2D.Float(46, 34, 100, 124, 14, 14));
-
-        g.setColor(new Color(0xE8, 0xD5, 0xC9));
-        g.setStroke(new BasicStroke(5f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        g.drawLine(64, 60, 128, 60);
-        g.drawLine(64, 78, 128, 78);
-        g.drawLine(64, 96, 110, 96);
-
-        g.setColor(new Color(0xFF, 0xDC, 0xC2));
-        g.fill(new RoundRectangle2D.Float(64, 112, 64, 32, 8, 8));
-
-        g.setColor(new Color(0x9A, 0x45, 0x00));
-        g.fill(new Ellipse2D.Float(106, 116, 10, 10));
+        g.fill(new Ellipse2D.Float(107, 105, 7, 7));
         Path2D mountain = new Path2D.Float();
-        mountain.moveTo(68, 140);
-        mountain.lineTo(82, 122);
-        mountain.lineTo(92, 132);
-        mountain.lineTo(100, 124);
-        mountain.lineTo(124, 140);
+        mountain.moveTo(73, 129);
+        mountain.lineTo(87, 111);
+        mountain.lineTo(98, 123);
+        mountain.lineTo(105, 115);
+        mountain.lineTo(119, 129);
         mountain.closePath();
         g.fill(mountain);
 
