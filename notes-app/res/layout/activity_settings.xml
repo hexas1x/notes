@@ -599,8 +599,8 @@
 
                         <View
                             android:id="@+id/ring_custom"
-                            android:layout_width="52dp"
-                            android:layout_height="52dp"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
                             android:layout_gravity="center"
                             android:background="@drawable/bg_swatch_ring"
                             android:visibility="gone" />

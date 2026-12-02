@@ -49,7 +49,7 @@ public final class ColorPickerDialog {
         previewParams.topMargin = gap;
         root.addView(preview, previewParams);
 
-        EditText hexInput = new EditText(activity);
+        EditText hexInput = new AccentEditText(activity);
         hexInput.setHint(activity.getString(R.string.color_hex_hint));
         hexInput.setSingleLine(true);
         hexInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
@@ -59,7 +59,7 @@ public final class ColorPickerDialog {
         hexParams.topMargin = gap;
         root.addView(hexInput, hexParams);
 
-        EditText rgbInput = new EditText(activity);
+        EditText rgbInput = new AccentEditText(activity);
         rgbInput.setHint(activity.getString(R.string.color_rgb_hint));
         rgbInput.setSingleLine(true);
         rgbInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);

@@ -188,10 +188,9 @@ public final class ThemeManager {
     }
 
     /**
-     * Поля ввода в диалогах используют стандартное подчёркивание Material,
-     * окрашенное через colorControlActivated. Красить его тинтом бесполезно:
-     * это StateListDrawable с 9-patch внутри, и цвет остаётся старым.
-     * Поэтому подчёркивание рисуется своё, из текущей палитры.
+     * Поля ввода и строки выбора в диалогах: стандартные drawables
+     * окрашены через colorControlActivated и тинтом не перекрашиваются,
+     * поэтому для них рисуются свои.
      */
     private static void applyDialogFields(View view) {
         if (view == null) return;
@@ -200,6 +199,7 @@ public final class ThemeManager {
         if (view instanceof EditText) {
             EditText edit = (EditText) view;
             edit.setBackground(underlineDrawable(context, palette));
+            keepCursorAccent(edit);
         }
         if (view instanceof CheckedTextView) {
             // В разных прошивках радиокнопка строки — либо checkMark,
@@ -219,6 +219,15 @@ public final class ThemeManager {
                 applyDialogFields(group.getChildAt(i));
             }
         }
+    }
+
+    /** Курсор: свой drawable, если прошивка успела подменить его темой. */
+    public static void keepCursorAccent(EditText edit) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return;
+        if (edit.getTextCursorDrawable() instanceof FillDrawable) return;
+        Context context = edit.getContext();
+        edit.setTextCursorDrawable(new FillDrawable(palette(context).primary,
+                Ui.dp(context, 2), 1));
     }
 
     private static Drawable underlineDrawable(Context context, Palette palette) {
@@ -534,12 +543,8 @@ public final class ThemeManager {
             // берётся из статической темы. Для своего RGB её нужно
             // перекрасить вручную, иначе остаётся оранжевый курсор.
             edit.setHighlightColor(withAlpha(target.primary, 0x33));
+            keepCursorAccent(edit);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                // Свой drawable, а не GradientDrawable: прошивка может
-                // применять к курсору тинт colorControlActivated, и тогда
-                // заливка снова становится старого акцентного цвета.
-                edit.setTextCursorDrawable(new FillDrawable(target.primary,
-                        Ui.dp(edit.getContext(), 2), 1));
                 tintHandle(edit, android.R.attr.textSelectHandle, target.primary);
                 tintHandle(edit, android.R.attr.textSelectHandleLeft, target.primary);
                 tintHandle(edit, android.R.attr.textSelectHandleRight, target.primary);

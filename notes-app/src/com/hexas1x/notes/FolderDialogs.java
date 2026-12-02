@@ -31,7 +31,7 @@ public final class FolderDialogs {
 
     private static void showNameDialog(Activity activity, NotesDb db, long excludeId,
                                        String title, String initial, NameCallback callback) {
-        EditText input = new EditText(activity);
+        EditText input = new AccentEditText(activity);
         input.setSingleLine(true);
         input.setInputType(InputType.TYPE_CLASS_TEXT
                 | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);

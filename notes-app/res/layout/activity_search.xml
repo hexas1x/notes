@@ -47,7 +47,7 @@
                 android:src="@drawable/ic_search"
                 android:tint="?attr/notesOnSurfaceVariant" />
 
-            <EditText
+            <com.hexas1x.notes.AccentEditText
                 android:id="@+id/search_input"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
