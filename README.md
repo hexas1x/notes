@@ -1,6 +1,9 @@
 # Notes 
 
 README на русском, английский будет когда-нибудь никогда.
+————————————————————
+README in russian, english will be when gta 7 comes out
+
 
 Простое Android-приложение заметок на чистом Java + Material 3, без AndroidX и
 Gradle. Репозиторий содержит исходники приложения и локальный Android SDK,
