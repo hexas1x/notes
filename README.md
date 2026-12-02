@@ -75,3 +75,10 @@ keystore и держи пароли в secrets/CI, не в репозитори�
 `android-sdk/`, `notes-app/build/`, `Notes.apk`, `Notes.apk.idsig`,
 `notes-app/debug.keystore`, `notes-app/release.keystore` и OS-файлы. Подробности приложения —
 `notes-app/README.md`.
+
+## Лицензия
+
+Проект распространяется по лицензии MIT. Полный текст — в файле
+[LICENSE](LICENSE).
+
+Copyright (c) 2026 hexas1x.
