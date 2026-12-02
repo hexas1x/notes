@@ -27,6 +27,7 @@ import android.widget.CheckedTextView;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RadioButton;
 import android.widget.Switch;
 import android.widget.TextView;
 
@@ -194,10 +195,23 @@ public final class ThemeManager {
      */
     private static void applyDialogFields(View view) {
         if (view == null) return;
+        Context context = view.getContext();
+        Palette palette = palette(context);
         if (view instanceof EditText) {
             EditText edit = (EditText) view;
-            edit.setBackground(underlineDrawable(view.getContext(),
-                    palette(view.getContext())));
+            edit.setBackground(underlineDrawable(context, palette));
+        }
+        if (view instanceof CheckedTextView) {
+            // В разных прошивках радиокнопка строки — либо checkMark,
+            // либо compound drawable слева. Убираем оба и рисуем один свой.
+            CheckedTextView check = (CheckedTextView) view;
+            check.setCheckMarkDrawable(null);
+            check.setCompoundDrawablesRelativeWithIntrinsicBounds(
+                    radioIndicator(context, palette), null, null, null);
+            check.setCompoundDrawablePadding(Ui.dp(context, 16));
+        } else if (view instanceof RadioButton) {
+            ((RadioButton) view).setButtonDrawable(
+                    radioIndicator(context, palette));
         }
         if (view instanceof android.view.ViewGroup) {
             android.view.ViewGroup group = (android.view.ViewGroup) view;
@@ -282,6 +296,52 @@ public final class ThemeManager {
     }
 
     /**
+     * Заливка без реакции на тинт: нужна для курсора, который прошивка
+     * иначе перекрашивает в colorControlActivated.
+     */
+    private static final class FillDrawable extends Drawable {
+        private final Paint paint = new Paint();
+        private final int width;
+        private final int height;
+
+        FillDrawable(int color, int width, int height) {
+            paint.setColor(color);
+            this.width = width;
+            this.height = height;
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            canvas.drawRect(getBounds(), paint);
+        }
+
+        @Override
+        public int getIntrinsicWidth() {
+            return width;
+        }
+
+        @Override
+        public int getIntrinsicHeight() {
+            return height;
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            paint.setAlpha(alpha);
+        }
+
+        @Override
+        public void setColorFilter(ColorFilter filter) {
+            paint.setColorFilter(filter);
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.OPAQUE;
+        }
+    }
+
+    /**
      * Диалоговые списки (setItems/setSingleChoiceItems) наполняются лениво.
      * Слушаем добавление строк и красим их сразу, без мигания.
      */
@@ -292,6 +352,7 @@ public final class ThemeManager {
                 @Override
                 public void onChildViewAdded(View parent, View child) {
                     applyAccent(child);
+                    applyDialogFields(child);
                 }
 
                 @Override
@@ -300,6 +361,7 @@ public final class ThemeManager {
             });
             for (int i = 0; i < list.getChildCount(); i++) {
                 applyAccent(list.getChildAt(i));
+                applyDialogFields(list.getChildAt(i));
             }
         }
         if (view instanceof android.view.ViewGroup) {
@@ -473,10 +535,11 @@ public final class ThemeManager {
             // перекрасить вручную, иначе остаётся оранжевый курсор.
             edit.setHighlightColor(withAlpha(target.primary, 0x33));
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                GradientDrawable cursor = new GradientDrawable();
-                cursor.setColor(target.primary);
-                cursor.setSize(Ui.dp(edit.getContext(), 2), Ui.dp(edit.getContext(), 1));
-                edit.setTextCursorDrawable(cursor);
+                // Свой drawable, а не GradientDrawable: прошивка может
+                // применять к курсору тинт colorControlActivated, и тогда
+                // заливка снова становится старого акцентного цвета.
+                edit.setTextCursorDrawable(new FillDrawable(target.primary,
+                        Ui.dp(edit.getContext(), 2), 1));
                 tintHandle(edit, android.R.attr.textSelectHandle, target.primary);
                 tintHandle(edit, android.R.attr.textSelectHandleLeft, target.primary);
                 tintHandle(edit, android.R.attr.textSelectHandleRight, target.primary);
@@ -497,14 +560,6 @@ public final class ThemeManager {
             // RadioButton/CheckBox: цвет по умолчанию мог быть orange primary.
             ((CompoundButton) view).setButtonTintList(
                     ColorStateList.valueOf(target.primary));
-        }
-
-        if (view instanceof CheckedTextView) {
-            // Строки setSingleChoiceItems — это CheckedTextView с индикатором
-            // из listChoiceIndicatorSingle. Тинт на StateListDrawable не
-            // применяется, поэтому индикатор рисуется свой.
-            ((CheckedTextView) view).setCheckMarkDrawable(
-                    radioIndicator(view.getContext(), target));
         }
 
         if (view instanceof android.view.ViewGroup) {
