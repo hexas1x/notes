@@ -5,13 +5,19 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PixelFormat;
+import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.DrawableWrapper;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.os.Build;
 import android.util.TypedValue;
 import android.view.ContextThemeWrapper;
@@ -169,11 +175,110 @@ public final class ThemeManager {
         View decor = window.getDecorView();
         decor.post(() -> {
             applyAccent(decor);
+            applyDialogFields(decor);
             watchListChildren(decor);
             // Строки single-choice ListView создаются уже после первого
             // layout, поэтому одного прохода недостаточно.
-            decor.postDelayed(() -> applyAccent(decor), 120);
+            decor.postDelayed(() -> {
+                applyAccent(decor);
+                applyDialogFields(decor);
+            }, 120);
         });
+    }
+
+    /**
+     * Поля ввода в диалогах используют стандартное подчёркивание Material,
+     * окрашенное через colorControlActivated. Красить его тинтом бесполезно:
+     * это StateListDrawable с 9-patch внутри, и цвет остаётся старым.
+     * Поэтому подчёркивание рисуется своё, из текущей палитры.
+     */
+    private static void applyDialogFields(View view) {
+        if (view == null) return;
+        if (view instanceof EditText) {
+            EditText edit = (EditText) view;
+            edit.setBackground(underlineDrawable(view.getContext(),
+                    palette(view.getContext())));
+        }
+        if (view instanceof android.view.ViewGroup) {
+            android.view.ViewGroup group = (android.view.ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                applyDialogFields(group.getChildAt(i));
+            }
+        }
+    }
+
+    private static Drawable underlineDrawable(Context context, Palette palette) {
+        StateListDrawable states = new StateListDrawable();
+        states.addState(new int[]{android.R.attr.state_focused},
+                new LineDrawable(palette.primary, Ui.dp(context, 2)));
+        states.addState(new int[]{},
+                new LineDrawable(palette.outlineVariant, Math.max(1, Ui.dp(context, 1))));
+        return states;
+    }
+
+    /** Радиокнопка для строк single-choice и обычных RadioButton. */
+    private static Drawable radioIndicator(Context context, Palette palette) {
+        int size = Ui.dp(context, 22);
+        int stroke = Math.max(1, Ui.dp(context, 2));
+        int inset = Ui.dp(context, 6);
+
+        GradientDrawable off = new GradientDrawable();
+        off.setShape(GradientDrawable.OVAL);
+        off.setColor(Color.TRANSPARENT);
+        off.setStroke(stroke, palette.outline);
+        off.setSize(size, size);
+
+        GradientDrawable ring = new GradientDrawable();
+        ring.setShape(GradientDrawable.OVAL);
+        ring.setColor(Color.TRANSPARENT);
+        ring.setStroke(stroke, palette.primary);
+        ring.setSize(size, size);
+
+        GradientDrawable dot = new GradientDrawable();
+        dot.setShape(GradientDrawable.OVAL);
+        dot.setColor(palette.primary);
+        dot.setSize(size - inset * 2, size - inset * 2);
+
+        LayerDrawable on = new LayerDrawable(new Drawable[]{ring, dot});
+        on.setLayerInset(1, inset, inset, inset, inset);
+
+        StateListDrawable states = new StateListDrawable();
+        states.addState(new int[]{android.R.attr.state_checked}, on);
+        states.addState(new int[]{}, off);
+        return states;
+    }
+
+    /** Подчёркивание снизу: цвет и толщина зависят от фокуса. */
+    private static final class LineDrawable extends Drawable {
+        private final Paint paint = new Paint();
+        private final int thickness;
+
+        LineDrawable(int color, int thickness) {
+            paint.setColor(color);
+            this.thickness = thickness;
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            Rect bounds = getBounds();
+            canvas.drawRect(bounds.left, bounds.bottom - thickness,
+                    bounds.right, bounds.bottom, paint);
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            paint.setAlpha(alpha);
+        }
+
+        @Override
+        public void setColorFilter(ColorFilter filter) {
+            paint.setColorFilter(filter);
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.TRANSLUCENT;
+        }
     }
 
     /**
@@ -395,14 +500,11 @@ public final class ThemeManager {
         }
 
         if (view instanceof CheckedTextView) {
-            // Строки setSingleChoiceItems — это CheckedTextView с галочкой
-            // из listChoiceIndicatorSingle, её тоже нужно перекрасить.
-            int[][] checkStates = new int[][]{
-                    new int[]{android.R.attr.state_checked},
-                    new int[]{}
-            };
-            ((CheckedTextView) view).setCheckMarkTintList(new ColorStateList(
-                    checkStates, new int[]{target.primary, target.outline}));
+            // Строки setSingleChoiceItems — это CheckedTextView с индикатором
+            // из listChoiceIndicatorSingle. Тинт на StateListDrawable не
+            // применяется, поэтому индикатор рисуется свой.
+            ((CheckedTextView) view).setCheckMarkDrawable(
+                    radioIndicator(view.getContext(), target));
         }
 
         if (view instanceof android.view.ViewGroup) {
