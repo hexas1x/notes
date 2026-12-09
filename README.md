@@ -1,7 +1,6 @@
 # Notes 
 
 README на русском, английский будет когда-нибудь никогда.
-————————————————————
 README in russian, english will be when gta 7 comes out
 
 
